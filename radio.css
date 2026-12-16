@@ -240,3 +240,10 @@ li strong {overflow-wrap:anywhere}
   .languages button {min-width:31px}
   html[lang=ru] h1 small {max-width:93px}
 }
+
+/* Las portadas verticales de las novelas se muestran completas. */
+#cover[src^="album-"] {object-fit:contain;background:linear-gradient(115deg,var(--tone),#17151e)}
+li img[src^="album-"] {object-fit:contain;background:#211e26}
+#song.very-long {font-size:clamp(28px,3.3vw,49px)}
+@media(max-width:740px) {#song.very-long {font-size:clamp(24px,6.6vw,35px)}}
+@media(max-height:480px) and (orientation:landscape) {#song.very-long {font-size:clamp(20px,3.3vw,29px)}}

@@ -93,6 +93,7 @@
   let lastSeek = -Infinity;
   let lastProgress = 0;
   let lastPosition = -1;
+  let triedRecovery = false;
   let watchTick = 0;
   let waitingSince = 0;
   let lastTick = performance.now();
@@ -169,6 +170,7 @@
     id('song').textContent = track.title;
     id('song').lang = /[а-яё]/i.test(track.title) ? 'ru' : 'es';
     id('song').classList.toggle('long',track.title.length > 16);
+    id('song').classList.toggle('very-long',track.title.length > 28);
     document.body.style.setProperty('--tone', track.tone);
     for (const img of ['cover','label-art']) id(img).src = track.cover;
     const upcoming = id('upcoming');
@@ -246,6 +248,7 @@
 
   function resetProgress() {
     lastPosition = -1;
+    triedRecovery = false;
     lastProgress = performance.now();
     waitingSince = 0;
   }
@@ -268,6 +271,7 @@
         Math.abs(position-lastPosition) > .04) {
       lastProgress = tick;
       lastPosition = position;
+      triedRecovery = false;
       correct(live());
       if (waitingSince) {
         waitingSince = 0;
@@ -275,6 +279,12 @@
       }
     } else if (tick-lastProgress > 10000 && navigator.onLine !== false) {
       tune(live(),true);
+    } else if (!triedRecovery && tick-lastProgress > 2500 && !audio.paused &&
+               !audio.seeking && audio.readyState >= 3 && !audio.ended) {
+      // Si el decodificador se congela con datos disponibles, intentar una
+      // sola resincronización antes de solicitar el archivo de nuevo.
+      triedRecovery = true;
+      correct(live(),true);
     }
   }
 
