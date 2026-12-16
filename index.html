@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141219">
+  <title>Radio Fader · Instrumental</title>
+  <meta name="description" content="Escuchá las composiciones instrumentales de Luis Fader en una misma emisión para todos, las 24 horas.">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="radio.css">
+  <script defer src="tracks.js"></script>
+  <script defer src="schedule.js"></script>
+  <script defer src="radio.js"></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="shell">
+    <header>
+      <h1>
+        <svg viewBox="0 0 44 38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.8" aria-hidden="true">
+          <path d="M3 17v4m6-11v18m6-25v32m6-22v12m6-19v26m6-19v12m6-8v4"/>
+        </svg>
+        <span>Radio Fader</span><small>Instrumental</small>
+      </h1>
+      <div class="tools">
+        <span class="live">En vivo</span>
+        <button id="info" aria-label="Acerca de la radio" title="Acerca de la radio">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 11.5v5"/><circle cx="12" cy="7.7" r=".6" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="air" aria-labelledby="current">
+        <div class="sleeve" aria-hidden="true">
+          <div class="record">
+            <div class="label"><img alt="" id="label-art"></div>
+          </div>
+          <div class="cover"><img id="cover" alt=""></div>
+        </div>
+        <div class="player">
+          <div class="eyebrow" id="current">
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            Ahora suena
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="song"></h2>
+            <p class="artist">Luis Fader</p>
+          </div>
+          <svg id="wave" viewBox="0 0 468 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="controls">
+            <button type="button" id="listen">
+              <svg class="play" viewBox="0 0 24 24"><path d="M6 4.8 Q6 2.4 8.15 3.64 L20 10.77 Q21.9 12 20 13.23 L8.15 20.36 Q6 21.6 6 19.2Z"/></svg>
+              <svg class="pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.4"/><rect x="14" y="4" width="5" height="16" rx="1.4"/></svg>
+              <span>Escuchar en vivo</span>
+            </button>
+            <div class="volume">
+              <button id="mute" aria-label="Silenciar" title="Silenciar">
+                <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="sound" d="M15.5 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path id="silent" d="m16 10 5 5m0-5-5 5"/></svg>
+              </button>
+              <input id="volume" type="range" min="0" max="100" step="1" value="80" aria-label="Volumen">
+            </div>
+          </div>
+          <p role="status" id="notice"></p>
+        </div>
+        <audio id="signal" preload="none" playsinline></audio>
+      </section>
+      <section class="next" aria-labelledby="next-heading">
+        <div class="heading-row">
+          <h2 id="next-heading">A continuación</h2>
+          <span class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg>Hora local</span>
+        </div>
+        <ol id="upcoming"></ol>
+      </section>
+    </main>
+    <noscript>Activá JavaScript para escuchar Radio Fader.</noscript>
+  </div>
+  <dialog aria-labelledby="about-title">
+    <form method="dialog">
+      <button aria-label="Cerrar" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </form>
+    <h2 id="about-title">Radio Fader</h2>
+    <p>Música instrumental de Luis Fader, las 24 horas. Todos los oyentes comparten la misma programación.</p>
+    <p>La pausa solo corta el sonido en tu dispositivo. Cuando volvés, escuchás lo que está sonando en ese momento.</p>
+    <p id="sync"></p>
+  </dialog>
+</body>
+</html>
