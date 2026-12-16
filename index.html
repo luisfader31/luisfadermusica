@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#141219">
   <title>Radio Fader · Instrumental</title>
+  <meta name="author" content="Luis Fader">
   <meta name="description" content="Escuchá las composiciones instrumentales de Luis Fader en una misma emisión para todos, las 24 horas.">
   <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="radio.css">
-  <script defer src="tracks.js"></script>
-  <script defer src="schedule.js"></script>
-  <script defer src="radio.js"></script>
-  <script defer src="switcher.js"></script>
+  <link rel="stylesheet" href="radio.css?v=21b">
+  <script defer src="tracks.js?v=21b"></script>
+  <script defer src="schedule.js?v=21b"></script>
+  <script defer src="radio.js?v=21b"></script>
+  <script defer src="switcher.js?v=21b"></script>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
@@ -21,10 +22,13 @@
         <svg viewBox="0 0 44 38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.8" aria-hidden="true">
           <path d="M3 17v4m6-11v18m6-25v32m6-22v12m6-19v26m6-19v12m6-8v4"/>
         </svg>
-        <span>Radio Fader</span><small>Instrumental</small>
+        <span>Radio Fader</span><small data-text="station">Instrumental</small>
       </h1>
       <div class="tools">
-        <span class="live">En vivo</span>
+        <div class="languages" role="group" id="languages" aria-label="Idioma">
+          <button type="button" lang="es" id="es" aria-label="Español" title="Español" aria-pressed="true">ES</button>
+          <button type="button" lang="ru" id="ru" aria-label="Русский" title="Русский" aria-pressed="false">RU</button>
+        </div>
         <button id="info" aria-label="Acerca de la radio" title="Acerca de la radio">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 11.5v5"/><circle cx="12" cy="7.7" r=".6" fill="currentColor"/></svg>
         </button>
@@ -40,14 +44,13 @@
         </div>
         <div class="player">
           <div class="eyebrow" id="current">
-            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            Ahora suena
+            <span data-text="now">Ahora suena</span>
           </div>
           <div aria-live="polite" aria-atomic="true">
             <h2 id="song"></h2>
-            <p class="artist">Luis Fader</p>
+            <p class="artist"><span data-text="by">Compositor</span> <strong id="composer" lang="es">Luis Fader</strong></p>
           </div>
-          <svg id="wave" viewBox="0 0 468 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="on-air"><span class="live" data-text="live">En vivo</span></div>
           <div class="controls">
             <button type="button" id="listen">
               <svg class="play" viewBox="0 0 24 24"><path d="M6 4.8 Q6 2.4 8.15 3.64 L20 10.77 Q21.9 12 20 13.23 L8.15 20.36 Q6 21.6 6 19.2Z"/></svg>
@@ -67,21 +70,22 @@
       </section>
       <section class="next" aria-labelledby="next-heading">
         <div class="heading-row">
-          <h2 id="next-heading">A continuación</h2>
-          <span class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg>Hora local</span>
+          <h2 id="next-heading" data-text="next">A continuación</h2>
+          <span class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg><span data-text="local">Hora local</span></span>
         </div>
         <ol id="upcoming"></ol>
       </section>
     </main>
-    <noscript>Activá JavaScript para escuchar Radio Fader.</noscript>
+    <noscript>Activá JavaScript para escuchar Radio Fader. <span lang="ru">Чтобы слушать Radio Fader, включите JavaScript.</span></noscript>
   </div>
   <dialog aria-labelledby="about-title">
     <form method="dialog">
-      <button aria-label="Cerrar" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      <button id="close" aria-label="Cerrar" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </form>
     <h2 id="about-title">Radio Fader</h2>
-    <p>Música instrumental de Luis Fader, las 24 horas. Todos los oyentes comparten la misma programación.</p>
-    <p>La pausa solo corta el sonido en tu dispositivo. Cuando volvés, escuchás lo que está sonando en ese momento.</p>
+    <p><strong data-text="credit">Luis Fader es el autor de todas las composiciones.</strong></p>
+    <p data-text="about">Música instrumental las 24 horas. Todos los oyentes comparten la misma programación.</p>
+    <p data-text="pauseInfo">La pausa solo corta el sonido en tu dispositivo. Cuando volvés, escuchás lo que está sonando en ese momento.</p>
     <p id="sync"></p>
   </dialog>
 </body>

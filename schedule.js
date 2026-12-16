@@ -19,7 +19,7 @@ function createSchedule(library) {
     }
 
     // Los extremos pertenecen a grupos distintos, incluso al cambiar de vuelta.
-    // Con nueve temas, el grupo que puede cerrar nunca abre la vuelta siguiente.
+    // El grupo que puede cerrar nunca abre la vuelta siguiente.
     const group = t => library.indexOf(t) % 3;
     if (list.length >= 6) {
       const firstGroup = ((round % 3) + 3) % 3;

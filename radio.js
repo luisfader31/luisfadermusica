@@ -7,7 +7,78 @@
   const session = navigator.mediaSession;
   const schedule = createSchedule(tracks);
   const onlineSite = /^https?:$/.test(location.protocol);
-  const clockFormat = new Intl.DateTimeFormat('es-AR', {hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+  const strings = {
+    es: {
+      station:'Instrumental', live:'En vivo', language:'Idioma', info:'Acerca de la radio',
+      now:'Ahora suena', by:'Compositor', next:'A continuación', local:'Hora local',
+      start:'Escuchar en vivo', pause:'Pausar', resume:'Volver al vivo',
+      mute:'Silenciar', unmute:'Activar sonido', volume:'Volumen', close:'Cerrar',
+      credit:'Luis Fader es el autor de todas las composiciones.',
+      about:'Música instrumental las 24 horas. Todos los oyentes comparten la misma programación.',
+      pauseInfo:'La pausa solo corta el sonido en tu dispositivo. Cuando volvés, escuchás lo que está sonando en ese momento.',
+      synced:'Emisión sincronizada con el servidor.',
+      localClock:'La emisión usa el reloj del dispositivo. Para escuchar a la par de otros, activá la hora automática.',
+      retry:'Se cortó la señal. Reconectando…', tuning:'Sintonizando…',
+      tap:'Tocá el botón para volver al vivo.', paused:'La emisión sigue mientras estás en pausa.'
+    },
+    ru: {
+      station:'Инструментальная музыка', live:'В эфире', language:'Язык', info:'О радио',
+      now:'Сейчас звучит', by:'Композитор', next:'Далее в эфире', local:'Местное время',
+      start:'Слушать эфир', pause:'Пауза', resume:'Вернуться в эфир',
+      mute:'Выключить звук', unmute:'Включить звук', volume:'Громкость', close:'Закрыть',
+      credit:'Автор всех композиций — Luis Fader.',
+      about:'Инструментальная музыка круглые сутки. Все слушатели слышат одно и то же в одно и то же время.',
+      pauseInfo:'Пауза выключает звук только на вашем устройстве. Когда вы вернётесь, вы услышите то, что звучит в эфире в этот момент.',
+      synced:'Эфир синхронизирован с сервером.',
+      localClock:'Эфир идёт по часам устройства. Для синхронизации включите автоматическую настройку времени.',
+      retry:'Связь прервалась. Подключаемся…', tuning:'Подключаемся…',
+      tap:'Нажмите кнопку, чтобы вернуться в эфир.', paused:'Эфир продолжается, пока вы на паузе.'
+    }
+  };
+  const supported = lang => lang === 'ru' || lang === 'es';
+  const languageKey = 'fader.instrumental.lang';
+  const requested = new URLSearchParams(location.search).get('lang');
+  let savedLang;
+  try { savedLang = localStorage.getItem(languageKey); } catch {}
+  const initialLang = supported(requested) ? requested : supported(savedLang) ? savedLang :
+    /^ru(-|$)/i.test(navigator.language) ? 'ru' : 'es';
+  let labels = strings[initialLang];
+  let clockFormat;
+  let noticeKey = '';
+  function label(name,value) {
+    id(name).title = value;
+    id(name).setAttribute('aria-label',value);
+  }
+  function changeLanguage(lang, remember = false) {
+    labels = strings[lang];
+    document.documentElement.lang = lang;
+    document.dispatchEvent(new Event('faderlanguage'));
+    clockFormat = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'es-AR',
+      {hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+    document.querySelectorAll('[data-text]').forEach(node => {
+      node.textContent = labels[node.dataset.text];
+    });
+    for (const key of ['es','ru']) id(key).setAttribute('aria-pressed',String(key === lang));
+    id('languages').setAttribute('aria-label',labels.language);
+    id('volume').setAttribute('aria-label',labels.volume);
+    label('info',labels.info);
+    label('close',labels.close);
+    label('mute',audio.muted ? labels.unmute : labels.mute);
+    document.querySelector('meta[name="description"]').content = labels.credit + ' ' + labels.about;
+    if (remember) {
+      try { localStorage.setItem(languageKey,lang); } catch {}
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set('lang',lang);
+        history.replaceState(history.state,'',url);
+      } catch {}
+    }
+    clockNote();
+    renderStatus();
+    displayStart = undefined;
+    update();
+  }
+  for (const lang of ['es','ru']) id(lang).onclick = () => changeLanguage(lang,true);
   let anchor = null;
   let checking = false;
   let lastCheck = -Infinity;
@@ -20,8 +91,11 @@
   let objectUrl;
   let preload;
   let lastSeek = -Infinity;
-  let seekStarted = 0;
-  let seekCost = 0;
+  let lastProgress = 0;
+  let lastPosition = -1;
+  let watchTick = 0;
+  let waitingSince = 0;
+  let lastTick = performance.now();
   let fallbackRequest;
   let fallbackFor;
   let pausedOnce = false;
@@ -75,8 +149,7 @@
   }
 
   function clockNote() {
-    id('sync').textContent = anchor ? 'Emisión sincronizada con el servidor.' :
-      'La emisión usa el reloj del dispositivo. Para escuchar a la par de otros, activá la hora automática.';
+    id('sync').textContent = anchor ? labels.synced : labels.localClock;
   }
   id('info').onclick = () => {clockNote(); dialog.showModal();};
   dialog.addEventListener('click', event => {
@@ -87,33 +160,20 @@
     }
   });
 
-  // Onda informativa, sin eventos, controles de transporte ni posición editable.
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const bars = Array.from({length:tracks[0].peaks.length}, (_, i) => {
-    const rect = document.createElementNS(svgNS,'rect');
-    rect.setAttribute('x', 4*i+.5);
-    rect.setAttribute('width', 2.45);
-    rect.setAttribute('rx',1.22);
-    id('wave').append(rect);
-    return rect;
-  });
-  let painted = -1;
   function show(state) {
     const {track, start, next} = state;
     displayStart = start;
-    document.title = track.title + ' · Radio Fader Instrumental';
+    const stationName = 'Radio Fader · ' + labels.station;
+    document.title = track.title + ' · ' + track.composer + ' · ' + stationName;
+    id('composer').textContent = track.composer;
     id('song').textContent = track.title;
     id('song').lang = /[а-яё]/i.test(track.title) ? 'ru' : 'es';
     id('song').classList.toggle('long',track.title.length > 16);
     document.body.style.setProperty('--tone', track.tone);
     for (const img of ['cover','label-art']) id(img).src = track.cover;
-    bars.forEach((rect,i) => {
-      const height = Math.max(3,track.peaks[i]*.515);
-      rect.setAttribute('height',height);
-      rect.setAttribute('y',28-height/2);
-    });
-    painted = -1;
-    id('upcoming').replaceChildren(...next.map(item => {
+    const upcoming = id('upcoming');
+    upcoming.textContent = '';
+    next.forEach(item => {
       const row = document.createElement('li');
       const img = document.createElement('img');
       img.alt = '';
@@ -127,91 +187,133 @@
       const content = document.createElement('div');
       content.append(title,time);
       row.append(img,content);
-      return row;
-    }));
-    if (session && 'MediaMetadata' in window) {
+      upcoming.appendChild(row);
+    });
+    if (session && 'MediaMetadata' in window) try {
       session.metadata = new MediaMetadata({
-        title:track.title, artist:'Luis Fader', album:'Radio Fader · Instrumental',
-        artwork:[{src:track.cover,type:'image/jpeg'}]
+        title:track.title, artist:track.composer, album:stationName,
+        artwork:[{src:track.cover}]
       });
-    }
+    } catch { /* La portada del sistema es opcional. */ }
     clearTimeout(boundaryTimer);
     boundaryTimer = setTimeout(update,Math.max(1,state.end-now()+1));
   }
 
-  function setStatus(message = '', playing = false) {
+  function renderStatus() {
+    const message = noticeKey ? labels[noticeKey] : '';
     if (id('notice').textContent !== message) id('notice').textContent = message;
-    document.body.classList.toggle('playing',playing);
+    id('listen').querySelector('span').textContent = listening ? labels.pause :
+      pausedOnce ? labels.resume : labels.start;
+  }
+  function setStatus(key = '') {
+    noticeKey = key;
+    renderStatus();
     document.body.classList.toggle('tuned',listening);
-    const caption = listening ? 'Pausar' : pausedOnce ? 'Volver al vivo' : 'Escuchar en vivo';
-    id('listen').querySelector('span').textContent = caption;
-    if (session) session.playbackState = listening ? 'playing' : 'paused';
+    if (session) try { session.playbackState = listening ? 'playing' : 'paused'; } catch {}
   }
 
-  // Precarga solo la próxima canción. Reutilizamos un mismo elemento de audio
-  // para mantener el permiso de reproducción y los controles de los auriculares.
+  // Mantener la URL del MP3 y el mismo reproductor al cambiar de tema.
+  // El navegador puede anticipar la descarga y seguir leyendo por rangos.
   function cancelPreload() {
-    preload?.controller.abort();
+    preload?.remove();
     preload = undefined;
   }
-  async function prepareNext(slot) {
-    if (!onlineSite || preload?.start === slot.start || navigator.connection?.saveData) return;
+  function prepareNext(slot) {
+    if (!onlineSite || preload?.dataset.start === String(slot.start) || navigator.connection?.saveData) return;
     cancelPreload();
-    const job = {start:slot.start,controller:new AbortController()};
-    preload = job;
-    try {
-      const res = await fetch(slot.track.file,{signal:job.controller.signal});
-      if (res.ok) job.blob = await res.blob();
-    } catch { /* Si no terminó de cargar, se sintoniza por URL en el cambio. */ }
+    preload = document.createElement('link');
+    preload.dataset.start = slot.start;
+    preload.rel = 'preload';
+    preload.as = 'audio';
+    preload.href = slot.track.file;
+    if (preload.as === 'audio') document.head.appendChild(preload);
   }
 
+  // Sintonizar al entrar o volver. Durante la escucha no hay que perseguir
+  // con saltos las pequeñas diferencias entre el reloj y la salida de audio.
   function correct(state, immediate = false) {
-    if (!listening || loadedStart !== state.start || audio.readyState < 1 || audio.seeking) return;
-    if (state.end - now() < 65) return;
-    const error = Math.abs(audio.currentTime-state.offset);
-    if (error < (immediate ? .07 : .22)) return;
-    if (!immediate && performance.now()-lastSeek < 1600 && error < 2) return;
+    if (!listening || loadedStart !== state.start || audio.readyState < 1 ||
+        audio.seeking || audio.error || audio.ended || state.end-now() < 90) return;
+    const drift = Math.abs(audio.currentTime-state.offset);
+    if (drift < (immediate ? .08 : 1.15)) return;
+    if (!immediate && (audio.readyState < 3 || audio.paused ||
+        performance.now()-lastSeek < (drift > 4 ? 1600 : 6500) || waitingSince)) return;
     try {
-      lastSeek = seekStarted = performance.now();
-      audio.currentTime = Math.min(state.offset + seekCost, (state.track.length - 40) / 1000);
-    } catch { /* Volvemos a comprobar cuando lleguen los metadatos. */ }
+      lastSeek = performance.now();
+      audio.currentTime = state.offset;
+    } catch { /* Se vuelve a intentar cuando los datos estén disponibles. */ }
+  }
+
+  function resetProgress() {
+    lastPosition = -1;
+    lastProgress = performance.now();
+    waitingSince = 0;
+  }
+
+  // Un teléfono puede suspender el reloj monotónico o dejar el audio detenido
+  // sin disparar un error. No reiniciar nunca tras una pausa del oyente.
+  function monitor() {
+    const tick = performance.now();
+    const elapsed = tick - lastTick;
+    lastTick = tick;
+    if (elapsed > 15000 || (drifted() && tick-lastCheck > 5000)) {
+      syncClock(true);
+      resetProgress();
+    }
+    update();
+    if (!listening || retryTimer || tick-watchTick < 500) return;
+    watchTick = tick;
+    const position = audio.currentTime;
+    if (!audio.paused && !audio.seeking && audio.readyState >= 3 &&
+        Math.abs(position-lastPosition) > .04) {
+      lastProgress = tick;
+      lastPosition = position;
+      correct(live());
+      if (waitingSince) {
+        waitingSince = 0;
+        setStatus();
+      }
+    } else if (tick-lastProgress > 10000 && navigator.onLine !== false) {
+      tune(live(),true);
+    }
   }
 
   function retry() {
     if (!listening || retryTimer) return;
-    setStatus('Se cortó la señal. Reconectando…');
+    setStatus('retry');
     retryTimer = setTimeout(() => {
       retryTimer = undefined;
-      if (listening) tune(live());
-    }, 3500);
+      if (listening) tune(live(),true);
+    }, 3000);
   }
 
-  function tune(state) {
+  function tune(state, reload = false, fallback = null) {
+    resetProgress();
     clearTimeout(retryTimer);
     retryTimer = undefined;
     fallbackRequest?.abort();
     const request = ++version;
     listening = true;
-    setStatus('Sintonizando…');
-    if (loadedStart !== state.start || audio.error || !audio.getAttribute('src') || audio.ended) {
+    setStatus('tuning');
+    if (reload || loadedStart !== state.start || audio.error || !audio.getAttribute('src') || audio.ended) {
+      lastSeek = -Infinity;
       loadedStart = state.start;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
-      objectUrl = preload?.start === state.start && preload.blob ? URL.createObjectURL(preload.blob) : null;
-      if (preload?.start !== state.next[0].start) cancelPreload();
+      objectUrl = fallback ? URL.createObjectURL(fallback) : null;
       audio.src = objectUrl || state.track.file;
+      if (preload?.dataset.start !== String(state.next[0].start)) cancelPreload();
     }
     // El primer play ocurre dentro del gesto del usuario, también en móviles.
     if (audio.readyState < 1) {
-      lastSeek = seekStarted = performance.now();
-      try {audio.currentTime = state.offset;} catch { /* Se ajusta en loadedmetadata. */ }
+      try { audio.currentTime = state.offset; } catch { /* Esperar a loadedmetadata. */ }
     }
     else correct(state,true);
     audio.play().catch(error => {
       if (version !== request || !listening) return;
       if (error.name === 'NotAllowedError') {
         pause();
-        setStatus('Tocá el botón para volver al vivo.');
-      } else if (error.name !== 'AbortError' && !audio.error) retry();
+        setStatus('tap');
+      } else if (!audio.error) retry();
     });
   }
 
@@ -224,44 +326,49 @@
     retryTimer = undefined;
     cancelPreload();
     audio.pause();
-    setStatus('La emisión sigue mientras estás en pausa.');
+    setStatus('paused');
   }
 
   function update() {
     const state = live();
     if (state.start !== displayStart) show(state);
-    const count = Math.floor(bars.length * state.offset * 1000 / state.track.length);
-    if (painted !== count) {
-      bars.forEach((bar,i) => bar.setAttribute('fill',i<count ? 'var(--accent)' : '#ffffff49'));
-      painted = count;
-    }
     if (!listening) return;
     if (loadedStart !== state.start) return tune(state);
     if (retryTimer) return;
-    correct(state);
     if (state.end-now() < 35000) prepareNext(state.next[0]);
   }
 
-  id('listen').onclick = () => listening ? pause() : tune(live());
-  audio.onloadedmetadata = () => correct(live());
+  id('listen').onclick = () => {
+    if (listening) return pause();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+    tune(live());
+  };
+  audio.onloadedmetadata = () => correct(live(),true);
   audio.onplaying = () => {
     if (!listening) return audio.pause();
     const state = live();
     if (loadedStart !== state.start) return update();
-    correct(state);
-    setStatus('',true);
+    const interrupted = waitingSince && performance.now()-waitingSince > 1000;
+    waitingSince = 0;
+    if (interrupted && performance.now()-lastSeek > 2500) correct(state);
+    setStatus();
     if (session?.setPositionState) {
       try {session.setPositionState({duration:Infinity,position:0,playbackRate:1});} catch {}
     }
   };
-  audio.onwaiting = () => { if (listening && !retryTimer) setStatus('Sintonizando…'); };
-  audio.onseeked = () => {
-    if (seekStarted) {
-      seekCost = Math.min(.12,(performance.now()-seekStarted)/1000);
-      seekStarted = 0;
-      lastSeek = performance.now();
+  audio.onwaiting = () => {
+    if (listening && !retryTimer && !audio.seeking && !waitingSince) {
+      waitingSince = performance.now();
+      setStatus('tuning');
     }
-    correct(live());
+  };
+  // No encadenar nuevas búsquedas dentro de seeked. Algunos decodificadores
+  // redondean la posición o tardan en completar el salto.
+  audio.onseeked = () => {
+    if (listening && !audio.paused && audio.readyState >= 3 && !retryTimer) {
+      waitingSince = 0;
+      setStatus();
+    }
   };
   audio.onratechange = () => { if (audio.playbackRate !== 1) audio.playbackRate = 1; };
   audio.onplay = () => {
@@ -274,7 +381,11 @@
     if (!listening) return;
     const state = live();
     if (loadedStart !== state.start) update();
-    else if (state.end - now() > 750) tune(state);
+    else if (state.end - now() > 750) tune(state,true);
+    else {
+      clearTimeout(boundaryTimer);
+      boundaryTimer = setTimeout(update,Math.max(1,state.end-now()+1));
+    }
   };
   // Algunos servidores entregan todo el MP3 aunque se pida un rango.
   // El archivo completo sigue admitiendo saltos internos al instante en vivo.
@@ -290,12 +401,17 @@
       if (!response.ok) return retry();
       const blob = await response.blob();
       if (request !== version || !listening) return;
-      cancelPreload();
-      preload = {start:state.start,blob,controller:job};
-      tune(live());
+      const current = live();
+      if (current.start !== state.start) return update();
+      tune(current,true,blob);
     } catch { if (request === version) retry(); }
   };
-  audio.ontimeupdate = () => {if (listening) update();};
+  audio.ontimeupdate = () => {
+    if (!listening || retryTimer) return;
+    const state = live();
+    if (loadedStart !== state.start) update();
+    else if (state.end-now() < 35000) prepareNext(state.next[0]);
+  };
 
   if (session) {
     const handlers = {play:() => tune(live()), pause, stop:pause};
@@ -322,9 +438,7 @@
     audio.muted = level === 0;
     if (!fixedVolume) audio.volume = level/100;
     document.body.classList.toggle('muted',level === 0);
-    const title = level === 0 ? 'Activar sonido' : 'Silenciar';
-    id('mute').title = title;
-    id('mute').setAttribute('aria-label',title);
+    label('mute',audio.muted ? labels.unmute : labels.mute);
     try {localStorage.setItem('fader.instrumental.volume',level);} catch {}
   }
   let saved = 80;
@@ -336,19 +450,19 @@
 
   function resume() {
     if (document.hidden) return;
+    monitor();
     syncClock();
-    update();
     if (listening && audio.paused && !retryTimer) tune(live());
   }
   document.addEventListener('visibilitychange',resume);
   window.addEventListener('pageshow',resume);
   window.addEventListener('online',() => {
     syncClock(true);
-    if (listening && (audio.error || retryTimer || audio.readyState < 3)) tune(live());
+    if (listening && (audio.error || retryTimer || audio.readyState < 3)) tune(live(),true);
     update();
   });
-  update();
+  changeLanguage(initialLang);
   syncClock();
-  setInterval(update,1000);
+  setInterval(monitor,1000);
   setInterval(() => syncClock(), 600000);
 })();

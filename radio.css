@@ -21,7 +21,7 @@ body {
   position:fixed; z-index:0; inset:0; pointer-events:none;
   background:radial-gradient(ellipse 52% 66% at 26% 38%,var(--tone,#382c35),transparent 82%);
 }
-.shell {position:relative;width:min(1120px,86%);min-height:min(100svh,1100px);margin:auto;display:flex;flex-direction:column}
+.shell {position:relative;width:min(1120px,86%);min-height:min(100vh,1100px);min-height:min(100svh,1100px);margin:auto;display:flex;flex-direction:column}
 header, h1, .tools,.live,.eyebrow,.controls,.volume,button,.heading-row,.local,li {display:flex;align-items:center}
 header,.heading-row {justify-content:space-between}
 header {padding:clamp(22px,4.2vh,55px) 0}
@@ -62,26 +62,16 @@ main {display:flex;flex-direction:column;flex:1}
 .label:after {content:"";position:absolute;top:45%;left:45%;width:10%;height:10%;border-radius:50%;box-shadow:0 0 0 1px #0009;background:#080709}
 .player {position:relative}
 .eyebrow {gap:12px;color:var(--accent)}
-.eq {display:flex;gap:3px;align-items:center;height:20px}
-.eq i {height:35%;width:2.5px;border-radius:3px;background:currentColor}
-.eq i:nth-child(2){height:70%;animation-delay:-.4s}
-.eq i:nth-child(3){height:98%;animation-delay:-.7s}
-.eq i:nth-child(4){height:55%;animation-delay:-.2s}
-.eq i:nth-child(5){height:40%;animation-delay:-.5s}
-.playing .eq i {height:95%;animation-name:sound;animation-iteration-count:infinite;animation-duration:1s;animation-timing-function:steps(4);animation-direction:alternate}
-@keyframes sound {0%{transform:scaleY(.28)}55%{transform:scaleY(1)}100%{transform:scaleY(.52)}}
 h2 {font:400 1.6rem/1.26 var(--title);letter-spacing:-.03em}
 #song {font-size:clamp(40px,4.55vw,66px);letter-spacing:-.045em;line-height:1.1;margin:18px 0 12px;text-wrap:balance;overflow-wrap:anywhere}
 #song.long {font-size:clamp(38px,4vw,58px)}
 .artist {color:#d1cbd2;font-size:clamp(19px,1.67vw,24px)}
-#wave {display:block;width:100%;height:clamp(40px,6.1vh,62px);margin:clamp(23px,3.8vh,46px) 0;pointer-events:none}
 .controls {gap:clamp(16px,2.6vw,42px)}
 #listen {font-size:16px;letter-spacing:-.02em;color:#221418;gap:10px;font-weight:700;background:var(--accent);height:57px;width:203px;border-radius:32px;flex-shrink:0;box-shadow:0 4px 22px -10px #ffa97a88}
 #listen svg {fill:currentColor;stroke:none;height:22px;width:22px}
 #listen:hover {background:#ffc2a6;transform:translateY(-1px)}
 #listen:active {transform:scale(.98)}
-.pause,.tuned .play,#silent,.muted #sound,.fixed-volume #volume {display:none}
-.fixed-volume .volume {flex:0}
+.pause,.tuned .play,#silent,.muted #sound {display:none}
 .tuned .pause,.muted #silent {display:block}
 .volume {flex:1;min-width:0;max-width:170px;gap:7px}
 #volume {-webkit-appearance:none;appearance:none;min-width:0;cursor:pointer;width:100%;height:36px;margin:0;background:linear-gradient(to right,#fff9f5 0 var(--level,80%),#ffffff3d var(--level,80%) 100%) center/100% 4px no-repeat}
@@ -120,14 +110,12 @@ dialog button {position:absolute;top:14px;right:14px}
   .tools {gap:12px}
   .live {font-size:10px}
   .air {display:flex;flex-direction:column;padding:clamp(16px,3.6vh,36px) 0 54px;gap:38px;justify-content:center}
-  .sleeve {width:min(58vw,31svh,275px);min-width:50%;margin:0 20% 0 0}
+  .sleeve {width:min(58vw,31vh,275px);width:min(58vw,31svh,275px);min-width:50%;margin:0 20% 0 0}
   .ambient {background:radial-gradient(ellipse 85% 50% at 40% 27%,var(--tone),transparent 80%)}
   .player {width:100%;text-align:center}
   .eyebrow {justify-content:center;font-size:10px;gap:9px}
-  .eq {height:16px}
   #song,#song.long {font-size:clamp(29px,8.5vw,43px);margin:11px 0 8px}
   .artist {font-size:18px}
-  #wave {margin:22px 0 24px;height:40px}
   .controls {gap:16px;justify-content:center}
   .volume {max-width:145px}
   #notice {width:100%;font-size:13px}
@@ -146,6 +134,109 @@ dialog button {position:absolute;top:14px;right:14px}
   h1 {font-size:17px}
   .tools {gap:6px}
 }
+@media(max-width:740px) and (max-height:650px) {
+  header {padding:12px 0}
+  .air {padding:10px 0 42px;gap:21px}
+  #notice {top:calc(100% + 6px);font-size:12px}
+}
+@media(min-width:550px) and (max-height:480px) and (orientation:landscape) {
+  .shell {width:min(92%,1000px)}
+  header {padding:10px 0}
+  .air {display:grid;grid-template-columns:39% minmax(0,1fr);column-gap:5%;padding:7px 0 39px}
+  .sleeve {width:70%;margin:0}
+  .player {text-align:left}
+  .eyebrow,.controls {justify-content:flex-start}
+  #song,#song.long {font-size:clamp(23px,4vw,36px);margin:7px 0 5px}
+  .artist {font-size:16px}
+  .controls {gap:9px}
+  #listen {width:164px;height:46px;font-size:14px}
+  #notice {top:calc(100% + 6px);font-size:12px}
+}
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important}
+}
+.languages {display:flex;align-items:center;padding:3px;border:1px solid #ffffff30;border-radius:22px}
+.languages button {font-size:12px;letter-spacing:.04em;height:32px;min-width:40px;font-weight:700;color:#e3dce2}
+.languages button:hover {background:#fff1}
+.languages [aria-pressed=true],.languages [aria-pressed=true]:hover {background:#ffb18e26;color:var(--accent)}
+.artist {display:flex;gap:.45em;align-items:baseline;flex-wrap:wrap}
+.artist span {color:var(--muted);font-size:.77em}
+.artist strong {font-weight:400;color:#fff4ed}
+.cover img,.label img,li img {object-fit:cover}
+li div {min-width:0}
+li strong {overflow-wrap:anywhere}
+@supports not (aspect-ratio:1) {
+  .sleeve:before {content:"";display:block;padding-top:100%}
+  .cover {position:absolute;left:0;top:0}
+}
+@media(min-width:741px) and (max-width:980px) {
+  .tools {gap:12px}
+  :lang(ru) h1 small {font-size:10px;letter-spacing:.07em;padding-left:12px;margin-left:12px}
+}
+@media(max-width:740px) {
+  .artist {justify-content:center}
+  .languages button {min-width:35px;font-size:11px}
+  .tools {gap:9px}
+  h1 svg {margin-right:7px;width:28px}
+  html[lang=ru] h1 small {font-size:8px;letter-spacing:.07em;max-width:110px}
+  .live {letter-spacing:.14em;gap:8px}
+}
+@media(max-width:430px) {
+  .tools {gap:5px}
+  h1 svg {width:23px;margin-right:6px}
+  .languages button {min-width:33px}
+  html[lang=ru] .local {font-size:11px;gap:4px}
+}
+@media(max-width:359px) {
+  html[lang=ru] h1 small {letter-spacing:0;font-size:7.5px}
+  .heading-row h2 {font-size:19px}
+  .local svg {display:none}
+  #listen {font-size:13px;gap:6px}
+}
+@media(min-width:550px) and (max-height:480px) and (orientation:landscape) {
+  .artist {justify-content:flex-start}
+  .sleeve {min-width:0;width:min(70%,56vh)}
+}
+
+.on-air {display:flex;align-items:center;gap:18px;margin:clamp(28px,5vh,58px) 0}
+.on-air:before,.on-air:after {content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#ffceb055)}
+.on-air:after {transform:rotate(180deg)}
+.on-air .live {color:#ffd4c0;white-space:nowrap;line-height:20px}
+.on-air .live:before {width:7px;height:7px}
+.fixed-volume .volume {flex:0 0 auto}
+.fixed-volume .volume input {display:none}
+.fixed-volume .volume button {border:1px solid var(--hairline);width:46px;height:46px;border-radius:50%}
+@media(max-width:740px) {
+  .on-air {margin:24px 0}
+  .languages button {min-width:40px;height:34px}
+  .tools {gap:12px}
+  html[lang=ru] h1 small {font-size:8px;max-width:155px}
+  h1 svg {width:30px}
+}
+@media(max-width:365px) {
+  .languages button {min-width:35px}
+  .tools {gap:5px}
+  html[lang=ru] h1 small {max-width:112px}
+  h1 svg {width:24px}
+}
+@media(max-height:650px) {
+  .on-air {margin:16px 0}
+}
+@media(max-height:480px) and (orientation:landscape) {
+  .on-air {margin:10px 0}
+}
+
+@media(max-width:470px) {
+  .tools {gap:6px}
+  .languages button {min-width:34px}
+  h1 svg {width:24px;margin-right:6px}
+  html[lang=ru] h1 small {font-size:8px;max-width:112px}
+}
+@media(max-width:365px) {
+  .tools {gap:3px}
+  h1 {font-size:16px}
+  h1 small {font-size:8px}
+  h1 svg {width:21px;margin-right:5px}
+  .languages button {min-width:31px}
+  html[lang=ru] h1 small {max-width:93px}
 }
