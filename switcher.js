@@ -11,6 +11,7 @@
     { href: BASE + "faderok/", name: "Faderok", es: "solo rock", ru: "только рок" },
     { href: BASE + "tango/", name: "Radio Tango", es: "solo tango", ru: "только танго" },
     { href: "./", name: "Radio Fader", es: "instrumental", ru: "инструментальная музыка", current: true },
+    { href: "https://luisfader31.github.io/romantika/", name: "Luz Romántica", es: "romántica, 24 h", ru: "романтика, 24 ч" },
   ];
   const tools = document.querySelector("header .tools");
   if (!tools) return;
