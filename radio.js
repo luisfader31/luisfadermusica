@@ -26,7 +26,15 @@
   let fallbackFor;
   let pausedOnce = false;
   let previousVolume = 80;
-  const now = () => anchor ? anchor.time + performance.now() - anchor.tick : Date.now();
+  // En Safari (iPhone, iPad, Mac) performance.now() se detiene mientras el equipo
+  // duerme. Si su avance se separa del reloj de pared, usamos el tiempo transcurrido
+  // según Date.now() para no quedar atrasados respecto del resto de los oyentes.
+  const drifted = () => anchor &&
+    Math.abs((Date.now() - anchor.wall) - (performance.now() - anchor.tick)) > 1000;
+  const now = () => {
+    if (!anchor) return Date.now();
+    return anchor.time + (drifted() ? Date.now() - anchor.wall : performance.now() - anchor.tick);
+  };
   const live = () => schedule(now());
 
   // Cada respuesta HTTP acota la hora del servidor a un segundo más el viaje de red.
@@ -49,6 +57,7 @@
   }
 
   async function syncClock(force = false) {
+    if (drifted()) force = true;
     if (!onlineSite || checking || (!force && performance.now() - lastCheck < 60000)) return;
     checking = true;
     lastCheck = performance.now();
@@ -59,7 +68,7 @@
     const max = Math.min(...results.map(pair => pair[1]));
     if (max < min) return;
     const tick = performance.now();
-    anchor = {time:(min + max) / 2 + tick, tick};
+    anchor = {time:(min + max) / 2 + tick, tick, wall:Date.now()};
     displayStart = undefined;
     update();
     clockNote();
@@ -194,7 +203,7 @@
     // El primer play ocurre dentro del gesto del usuario, también en móviles.
     if (audio.readyState < 1) {
       lastSeek = seekStarted = performance.now();
-      audio.currentTime = state.offset;
+      try {audio.currentTime = state.offset;} catch { /* Se ajusta en loadedmetadata. */ }
     }
     else correct(state,true);
     audio.play().catch(error => {
@@ -298,13 +307,20 @@
     }
   }
 
+  // En iPhone y iPad el volumen lo controlan solo los botones del equipo.
+  const fixedVolume = (() => {
+    try {const probe = new Audio(); probe.volume = .5; return probe.volume !== .5;}
+    catch {return true;}
+  })();
+  document.body.classList.toggle('fixed-volume',fixedVolume);
+
   function setVolume(level) {
     if (level > 0) previousVolume = level;
     id('volume').value = level;
     id('volume').style.setProperty('--level',level + '%');
     id('volume').setAttribute('aria-valuetext',level + ' %');
     audio.muted = level === 0;
-    audio.volume = level/100;
+    if (!fixedVolume) audio.volume = level/100;
     document.body.classList.toggle('muted',level === 0);
     const title = level === 0 ? 'Activar sonido' : 'Silenciar';
     id('mute').title = title;
@@ -313,14 +329,16 @@
   }
   let saved = 80;
   try {saved = Number(localStorage.getItem('fader.instrumental.volume') ?? 80);} catch {}
+  if (fixedVolume && saved > 0) saved = 100;
   setVolume(Number.isFinite(saved) && saved >= 0 && saved <= 100 ? saved : 80);
   id('volume').oninput = event => setVolume(event.target.valueAsNumber);
-  id('mute').onclick = () => setVolume(audio.muted ? previousVolume : 0);
+  id('mute').onclick = () => setVolume(audio.muted ? (fixedVolume ? 100 : previousVolume) : 0);
 
   function resume() {
     if (document.hidden) return;
     syncClock();
     update();
+    if (listening && audio.paused && !retryTimer) tune(live());
   }
   document.addEventListener('visibilitychange',resume);
   window.addEventListener('pageshow',resume);
