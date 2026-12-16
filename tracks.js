@@ -20,5 +20,6 @@ const tracks = [
   {"title":"Las manos y las cartas (Remix)","length":192600,"file":"las-manos-y-las-cartas.mp3","cover":"las-manos-y-las-cartas.jpg","tone":"#403047","composer":"Luis Fader"},
   {"title":"Latidos del violín","length":240000,"file":"latidos-del-violin.mp3","cover":"latidos-del-violin.jpg","tone":"#423035","composer":"Luis Fader"},
   {"title":"Locos de amor","length":166760,"file":"locos-de-amor.mp3","cover":"locos-de-amor.jpg","tone":"#2d354c","composer":"Luis Fader"},
-  {"title":"Te amaré","length":288800,"file":"te-amare.mp3","cover":"te-amare.svg","tone":"#49303c","composer":"Luis Fader"}
+  {"title":"Te amaré","length":288800,"file":"te-amare.mp3","cover":"te-amare.svg","tone":"#49303c","composer":"Luis Fader"},
+  {"title":"Las tres Marías","length":151632,"file":"las-tres-marias.mp3","cover":"las-tres-marias.jpg","tone":"#47392c","composer":"Luis Fader"}
 ];
