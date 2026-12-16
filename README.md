@@ -16,9 +16,19 @@ Abrí la página y tocá **Escuchar en vivo**. Al pausar, el dispositivo deja de
 
 Para probarla sin publicar, conservá los archivos juntos y abrí `index.html` en el navegador. En ese caso, cada equipo usa su reloj local y conviene mantener la hora automática activada.
 
+## Oyentes en vivo
+
+El número junto a **En vivo** estima cuántos navegadores tienen la música en reproducción con sonido. Abrir la página no suma. Al pausar o silenciar el reproductor se deja de contar. Una transición breve entre pistas conserva la escucha. Si el audio deja de avanzar durante más de unos seis segundos, la radio retira la marca de escucha hasta que se reanuda.
+
+Las pestañas del mismo navegador comparten un identificador aleatorio mediante el almacenamiento local. Se renueva tras media hora de inactividad. Otro navegador, un perfil privado o un segundo dispositivo pueden contar por separado. La radio no puede detectar el volumen del equipo ni cuántas personas comparten un parlante.
+
+`listeners.js` usa el canal independiente `radio-fader-instrumental-v1` de Supabase Realtime Presence del portal musical. Solo publica identificadores temporales en el canal público. El contador no escribe en el ranking ni necesita tablas nuevas. El código de la web solo utiliza la clave publicable del portal. Nunca incluyas una clave privada en el reproductor.
+
+Si se pierde la conexión con el servicio, se muestra **Sin datos** hasta que vuelva la señal del contador. Una desconexión abrupta puede tardar unos segundos en reflejarse en otros navegadores. La reproducción funciona de manera independiente.
+
 ## Publicación
 
-Subí el contenido de esta carpeta a la raíz del repositorio. La web está lista para GitHub Pages con **Deploy from a branch**, rama **main**, carpeta **/ (root)**. No hay compilación, claves ni dependencias externas.
+Subí el contenido de esta carpeta a la raíz del repositorio. La web está lista para GitHub Pages con **Deploy from a branch**, rama **main**, carpeta **/ (root)**. La radio se sirve directamente desde GitHub Pages. Solo el contador de oyentes necesita el servicio de presencia.
 
 ## Funcionamiento
 

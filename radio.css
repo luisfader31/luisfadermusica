@@ -203,6 +203,18 @@ li strong {overflow-wrap:anywhere}
 .on-air:after {transform:rotate(180deg)}
 .on-air .live {color:#ffd4c0;white-space:nowrap;line-height:20px}
 .on-air .live:before {width:7px;height:7px}
+.audience {
+  display:inline-flex;align-items:center;gap:7px;line-height:20px;
+  white-space:nowrap;color:#f1e4df;font-size:14px;font-variant-numeric:tabular-nums;
+  border-left:1px solid #ffceb044;padding-left:17px;
+}
+.audience svg {width:17px;height:17px;color:var(--accent)}
+.audience b {color:#fffaf7}
+.audience[data-unavailable] {color:var(--muted)}
+@media(max-width:420px),(max-height:480px) and (orientation:landscape) {
+  .on-air {gap:11px}
+  .audience {padding-left:11px;gap:6px;font-size:13px}
+}
 .fixed-volume .volume {flex:0 0 auto}
 .fixed-volume .volume input {display:none}
 .fixed-volume .volume button {border:1px solid var(--hairline);width:46px;height:46px;border-radius:50%}

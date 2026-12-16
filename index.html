@@ -8,11 +8,12 @@
   <meta name="author" content="Luis Fader">
   <meta name="description" content="Escuchá las composiciones instrumentales de Luis Fader en una misma emisión para todos, las 24 horas.">
   <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="radio.css?v=116a">
+  <link rel="stylesheet" href="radio.css?v=116b">
   <script defer src="tracks.js?v=116a"></script>
   <script defer src="schedule.js?v=21b"></script>
-  <script defer src="radio.js?v=116a"></script>
+  <script defer src="radio.js?v=116b"></script>
   <script defer src="switcher.js?v=21b"></script>
+  <script defer src="listeners.js?v=1"></script>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
@@ -50,7 +51,17 @@
             <h2 id="song"></h2>
             <p class="artist"><span data-text="by">Compositor</span> <strong id="composer" lang="es">Luis Fader</strong></p>
           </div>
-          <div class="on-air"><span class="live" data-text="live">En vivo</span></div>
+          <div class="on-air">
+            <span class="live" data-text="live">En vivo</span>
+            <span class="audience">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 16v-4a9 9 0 0 1 18 0v4"/>
+                <rect x="3" y="12" width="5" height="9" rx="2.2"/>
+                <rect x="16" y="12" width="5" height="9" rx="2.2"/>
+              </svg>
+              <span id="listeners" aria-live="polite" aria-atomic="true">…</span>
+            </span>
+          </div>
           <div class="controls">
             <button type="button" id="listen">
               <svg class="play" viewBox="0 0 24 24"><path d="M6 4.8 Q6 2.4 8.15 3.64 L20 10.77 Q21.9 12 20 13.23 L8.15 20.36 Q6 21.6 6 19.2Z"/></svg>
@@ -86,6 +97,7 @@
     <p><strong data-text="credit">Luis Fader es el autor de todas las composiciones.</strong></p>
     <p data-text="about">Música instrumental las 24 horas. Todos los oyentes comparten la misma programación.</p>
     <p data-text="pauseInfo">La pausa solo corta el sonido en tu dispositivo. Cuando volvés, escuchás lo que está sonando en ese momento.</p>
+    <p data-text="audienceInfo">El contador estima cuántos navegadores tienen la música sonando. Usa identificadores temporales y puede tardar unos segundos en actualizarse.</p>
     <p id="sync"></p>
   </dialog>
 </body>
