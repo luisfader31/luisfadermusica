@@ -11,6 +11,7 @@
     es: {
       station:'Instrumental', live:'En vivo', language:'Idioma', info:'Acerca de la radio',
       now:'Ahora suena', by:'Compositor', next:'A continuación', local:'Hora local',
+      slogan:'Solo música. Para acompañar el alma.',
       start:'Escuchar en vivo', pause:'Pausar', resume:'Volver al vivo',
       mute:'Silenciar', unmute:'Activar sonido', volume:'Volumen', close:'Cerrar',
       credit:'Luis Fader es el autor de todas las composiciones.',
@@ -25,6 +26,7 @@
     ru: {
       station:'Инструментальная музыка', live:'В эфире', language:'Язык', info:'О радио',
       now:'Сейчас звучит', by:'Композитор', next:'Далее в эфире', local:'Местное время',
+      slogan:'Только музыка. В унисон с вашей душой.',
       start:'Слушать эфир', pause:'Пауза', resume:'Вернуться в эфир',
       mute:'Выключить звук', unmute:'Включить звук', volume:'Громкость', close:'Закрыть',
       credit:'Автор всех композиций — Luis Fader.',
@@ -167,8 +169,10 @@
     const {track, start, next} = state;
     displayStart = start;
     const stationName = 'Radio Fader · ' + labels.station;
-    document.title = track.title + ' · ' + track.composer + ' · ' + stationName;
-    id('composer').textContent = track.composer;
+    document.title = track.isSpot ? stationName : track.title + ' · ' + track.composer + ' · ' + stationName;
+    id('by').hidden = id('composer').hidden = !!track.isSpot;
+    id('slogan').hidden = !track.isSpot;
+    id('composer').textContent = track.composer || '';
     id('song').textContent = track.title;
     id('song').lang = /[а-яё]/i.test(track.title) ? 'ru' : 'es';
     id('song').classList.toggle('long',track.title.length > 16);
@@ -195,7 +199,7 @@
     });
     if (session && 'MediaMetadata' in window) try {
       session.metadata = new MediaMetadata({
-        title:track.title, artist:track.composer, album:stationName,
+        title:track.title, artist:track.isSpot ? labels.slogan : track.composer, album:stationName,
         artwork:[{src:track.cover}]
       });
     } catch { /* La portada del sistema es opcional. */ }
@@ -218,6 +222,8 @@
 
   // Mantener la URL del MP3 y el mismo reproductor al cambiar de tema.
   // El navegador puede anticipar la descarga y seguir leyendo por rangos.
+  let spotAudio;
+  let spotRequest;
   function cancelPreload() {
     preload?.remove();
     preload = undefined;
@@ -225,6 +231,17 @@
   function prepareNext(slot) {
     if (!onlineSite || preload?.dataset.start === String(slot.start) || navigator.connection?.saveData) return;
     cancelPreload();
+    if (slot.track.isSpot) {
+      // Guardar una sola copia en memoria para que no se pierda la primera palabra.
+      if (!spotRequest) {
+        spotRequest = fetch(slot.track.file).then(response => {
+          if (response.ok) return response.blob();
+        }).then(blob => {
+          if (blob?.size && blob.type.startsWith('audio/')) spotAudio = blob;
+        }).catch(() => { /* Queda disponible la URL directa. */ });
+      }
+      return;
+    }
     preload = document.createElement('link');
     preload.dataset.start = slot.start;
     preload.rel = 'preload';
@@ -311,7 +328,8 @@
       lastSeek = -Infinity;
       loadedStart = state.start;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
-      objectUrl = fallback ? URL.createObjectURL(fallback) : null;
+      const source = fallback || (state.track.isSpot && spotAudio);
+      objectUrl = source ? URL.createObjectURL(source) : null;
       audio.src = objectUrl || state.track.file;
       if (preload?.dataset.start !== String(state.next[0].start)) cancelPreload();
     }

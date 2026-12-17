@@ -1,6 +1,6 @@
 # Radio Fader · Instrumental
 
-**Luis Fader es el autor de las 116 composiciones.** Cada MP3 incluye su nombre en la etiqueta de compositor.
+**Luis Fader es el autor de las 116 composiciones.** Cada MP3 musical incluye su nombre en la etiqueta de compositor.
 
 [Español](https://luisfader31.github.io/luisfadermusica/?lang=es) · [Русский](https://luisfader31.github.io/luisfadermusica/?lang=ru)
 
@@ -9,6 +9,10 @@ El selector ES / RU cambia el idioma sin interrumpir el audio. El navegador recu
 [Consultar el catálogo de la radio](CATALOGO.md)
 
 Las 108 entradas instrumentales del portal de bandas sonoras corresponden a 99 grabaciones. Nueve se publicaron también con títulos italianos. Cinco de las 99 ya sonaban en la radio. Las 94 incorporaciones conservan el audio de las grabaciones originales y se sirven desde este repositorio.
+
+## Identificación de la emisora
+
+El [spot de Radio Fader Instrumental](spot-radio-fader-instrumental.mp3) se emite en ruso para todos los oyentes. Dura 5,486 segundos. Suena doce veces por vuelta, aproximadamente cada media hora, al terminar la obra más cercana al horario previsto. La última emisión del spot cierra la vuelta. El texto en pantalla acompaña el idioma elegido por el oyente.
 
 ## Uso
 
@@ -33,7 +37,7 @@ Subí el contenido de esta carpeta a la raíz del repositorio. La web está list
 ## Funcionamiento
 
 - `tracks.js` contiene los títulos originales, el compositor, las rutas y las duraciones en milisegundos. La reproducción usa el audio nativo del navegador. Las imágenes provienen de los MP3 y de las portadas de los discos del catálogo. La de «Te amaré» se creó para la emisora.
-- `schedule.js` calcula la programación a partir del tiempo UTC. Una vuelta dura 5 horas, 54 minutos y 51,180 segundos. Cada tema aparece una vez por vuelta y cambia el orden sin repetir el último al empezar la siguiente.
+- `schedule.js` calcula la programación a partir del tiempo UTC. Una vuelta dura 5 horas, 55 minutos y 57 segundos, incluidas las identificaciones. Cada tema aparece una vez por vuelta y cambia el orden sin repetir el último al empezar la siguiente.
 - `switcher.js` agrega el botón **Cambiar de radio** en la cabecera, con todas las emisoras de Radio Fader (`luisfader.github.io/radiofader`). Para sumar una, agregar una línea a `STATIONS`.
 - `radio.js` toma muestras de la hora del servidor desde el mismo sitio. Si faltan, usa la última referencia válida o la hora del dispositivo. Ajusta la reproducción al entrar, al volver de una pausa y tras una interrupción. Solicita la precarga nativa del siguiente tema en los navegadores compatibles, salvo en modo de ahorro de datos. Si el audio deja de avanzar, vuelve a sintonizar mientras el oyente siga conectado y no haya pulsado pausa.
 - La emisión es una programación web sincronizada. Puede haber pequeñas diferencias por la conexión, el reloj y el dispositivo. Los archivos en un repositorio público siguen siendo accesibles fuera de la interfaz de la radio.

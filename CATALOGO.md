@@ -2,7 +2,7 @@
 
 **Compositor de las 116 obras · Luis Fader**
 
-La programación completa dura 5 horas, 54 minutos y 51,180 segundos. Cada grabación suena una vez por vuelta. El orden cambia al terminar cada vuelta.
+La música dura 5 horas, 54 minutos y 51 segundos. Con los doce pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 5 horas, 55 minutos y 57 segundos. Cada composición suena una vez por vuelta. El orden cambia al terminar cada vuelta.
 
 [Escuchar en español](https://luisfader31.github.io/luisfadermusica/?lang=es) · [Слушать на русском](https://luisfader31.github.io/luisfadermusica/?lang=ru)
 
