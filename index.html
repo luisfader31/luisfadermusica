@@ -11,7 +11,8 @@
   <link rel="stylesheet" href="radio.css?v=116b">
   <script defer src="tracks.js?v=116a"></script>
   <script defer src="schedule.js?v=116c"></script>
-  <script defer src="radio.js?v=116c"></script>
+  <script defer src="album.js?v=1"></script>
+  <script defer src="radio.js?v=116d"></script>
   <script defer src="switcher.js?v=21b"></script>
   <script defer src="listeners.js?v=1"></script>
   <script defer src="https://luisfader.github.io/radiofader/player/novel-links.js?v=20261216" data-title="#song" data-after=".controls"></script>
@@ -46,7 +47,7 @@
         </div>
         <div class="player">
           <div class="eyebrow" id="current">
-            <span data-text="now">Ahora suena</span>
+            <span id="now-label" data-text="now">Ahora suena</span><span id="program" hidden></span>
           </div>
           <div aria-live="polite" aria-atomic="true">
             <h2 id="song"></h2>

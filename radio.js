@@ -5,7 +5,7 @@
   const audio = id('signal');
   const dialog = document.querySelector('dialog');
   const session = navigator.mediaSession;
-  const schedule = createSchedule(tracks);
+  const schedule = withDailyProgram(createSchedule(tracks), weeklyAlbum);
   const onlineSite = /^https?:$/.test(location.protocol);
   const strings = {
     es: {
@@ -173,6 +173,14 @@
     id('by').hidden = id('composer').hidden = !!track.isSpot;
     id('slogan').hidden = !track.isSpot;
     id('composer').textContent = track.composer || '';
+    // Durante el programa diario, el encabezado nombra el álbum de la semana.
+    const program = track.program;
+    id('now-label').hidden = !!program;
+    id('program').hidden = !program;
+    if (program) {
+      id('program').textContent = program.name[document.documentElement.lang] + ' · ' + program.title;
+      id('program').lang = 'ru';
+    }
     id('song').textContent = track.title;
     id('song').lang = /[а-яё]/i.test(track.title) ? 'ru' : 'es';
     id('song').classList.toggle('long',track.title.length > 16);
@@ -199,7 +207,8 @@
     });
     if (session && 'MediaMetadata' in window) try {
       session.metadata = new MediaMetadata({
-        title:track.title, artist:track.isSpot ? labels.slogan : track.composer, album:stationName,
+        title:track.title, artist:track.isSpot ? labels.slogan : track.composer,
+        album:track.program ? track.program.title : stationName,
         artwork:[{src:track.cover}]
       });
     } catch { /* La portada del sistema es opcional. */ }

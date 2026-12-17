@@ -233,3 +233,19 @@ Estas cinco también figuran en el catálogo de origen. Se conserva la copia que
 | Latidos del violín | 4:00 |
 | Locos de amor | 2:47 |
 | Las tres Marías | 2:32 |
+
+## Álbum de la semana · Нежные чувства
+
+Suena completo todos los días a las 20:00 de Moscú.
+
+| Título | Duración |
+|---|---|
+| Te amaré | 4:49 |
+| La provocadora | 2:37 |
+| Eterno | 3:10 |
+| Нежные чувства | 2:52 |
+| Locos de amor | 2:47 |
+| Danza del amor | 3:05 |
+| Спящая красавица | 3:30 |
+| Рядом с тобой | 3:29 |
+| Я приду | 3:37 |
