@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+ <defs>
+  <linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#1d1a33"/><stop offset=".5" stop-color="#5b3a6b"/><stop offset=".82" stop-color="#d98aa0"/><stop offset="1" stop-color="#f3c6c4"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#fff4ec"/><stop offset=".55" stop-color="#ffd6dc" stop-opacity=".55"/><stop offset="1" stop-color="#ffd6dc" stop-opacity="0"/></radialGradient>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h640v640H0z"/>
+ <circle cx="320" cy="410" r="170" fill="url(#glow)"/>
+ <g fill="#fbe9ea" text-anchor="middle">
+  <text x="320" y="106" font-family="sans-serif" font-size="21" letter-spacing="9">LUIS FADER</text>
+  <text x="320" y="210" font-family="Georgia,serif" font-size="74" font-style="italic">Нежные чувства</text>
+ </g>
+ <path fill="#fff1f2" d="M320 470c-6-12-70-46-70-92 0-26 20-42 40-42 15 0 25 8 30 20 5-12 15-20 30-20 20 0 40 16 40 42 0 46-64 80-70 92z" opacity=".92"/>
+ <path fill="#2b2140" d="M0 540q90-28 170-8t150 0 160-22 160 20V640H0z"/>
+ <path fill="#1d1a2e" d="M0 590q120-26 240-6t200-4 200 12V640H0z"/>
+</svg>

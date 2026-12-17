@@ -10,6 +10,12 @@ El selector ES / RU cambia el idioma sin interrumpir el audio. El navegador recu
 
 Las 108 entradas instrumentales del portal de bandas sonoras corresponden a 99 grabaciones. Nueve se publicaron también con títulos italianos. Cinco de las 99 ya sonaban en la radio. Las 94 incorporaciones conservan el audio de las grabaciones originales y se sirven desde este repositorio.
 
+## Álbum de la semana
+
+Todos los días a las **20:00 de Moscú** (17:00 UTC) la radio pasa completo el álbum de la semana, en orden. Desde el 18/12/2026 es **«Нежные чувства»**, de nueve canciones y 29 minutos y 55 segundos. A las 20:00 la rotación habitual se detiene. Al terminar el álbum, retoma desde el principio la obra que quedó cortada. Mientras suena, el reproductor muestra «Álbum de la semana · Нежные чувства» en lugar de «Ahora suena».
+
+La configuración está en `album.js`. Para cambiar de álbum, se reemplazan `title` y `tracks`. Los archivos de «Нежные чувства», «Спящая красавица», «Рядом с тобой» y «Я приду» suenan solo en este programa. Las otras cinco canciones del álbum también siguen en la rotación.
+
 ## Identificación de la emisora
 
 El [spot de Radio Fader Instrumental](spot-radio-fader-instrumental.mp3) se emite en ruso para todos los oyentes. Dura 5,486 segundos. Suena doce veces por vuelta, aproximadamente cada media hora, al terminar la obra más cercana al horario previsto. La última emisión del spot cierra la vuelta. El texto en pantalla acompaña el idioma elegido por el oyente.
@@ -37,6 +43,7 @@ Subí el contenido de esta carpeta a la raíz del repositorio. La web está list
 ## Funcionamiento
 
 - `tracks.js` contiene los títulos originales, el compositor, las rutas y las duraciones en milisegundos. La reproducción usa el audio nativo del navegador. Las imágenes provienen de los MP3 y de las portadas de los discos del catálogo. La de «Te amaré» se creó para la emisora.
+- `album.js` intercala el álbum de la semana en la programación de `schedule.js`.
 - `schedule.js` calcula la programación a partir del tiempo UTC. Una vuelta dura 5 horas, 55 minutos y 57 segundos, incluidas las identificaciones. Cada tema aparece una vez por vuelta y cambia el orden sin repetir el último al empezar la siguiente.
 - `switcher.js` agrega el botón **Cambiar de radio** en la cabecera, con todas las emisoras de Radio Fader (`luisfader.github.io/radiofader`). Para sumar una, agregar una línea a `STATIONS`.
 - `radio.js` toma muestras de la hora del servidor desde el mismo sitio. Si faltan, usa la última referencia válida o la hora del dispositivo. Ajusta la reproducción al entrar, al volver de una pausa y tras una interrupción. Solicita la precarga nativa del siguiente tema en los navegadores compatibles, salvo en modo de ahorro de datos. Si el audio deja de avanzar, vuelve a sintonizar mientras el oyente siga conectado y no haya pulsado pausa.
