@@ -5,7 +5,7 @@
   const audio = id('signal');
   const dialog = document.querySelector('dialog');
   const session = navigator.mediaSession;
-  const schedule = createSchedule(tracks);
+  const schedule = createSchedule(tracks, typeof nightly === "undefined" ? [] : nightly);
   const onlineSite = /^https?:$/.test(location.protocol);
   const strings = {
     es: {

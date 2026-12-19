@@ -117,3 +117,11 @@ const tracks = [
   {"title":"Amor sin límites","length":182720,"file":"ost-radio-es-1-amor-sin-limites.mp3","cover":"album-radio-fader-es.jpg","tone":"#3a2a2e","composer":"Luis Fader"},
   {"title":"Danza del amor","length":184560,"file":"ost-radio-es-1-danza-del-amor.mp3","cover":"ost-radio-es-1-danza-del-amor.jpg","tone":"#4e3a3c","composer":"Luis Fader"}
 ];
+
+// Composiciones que suenan una vez por noche, fuera de la rotación.
+// Luis, 19/12/2026: «Misterio triste» todas las noches (desde el 20/12) a las 23:00 de Moscú (20:00 UTC);
+// entra al terminar el tema que esté sonando a esa hora.
+const nightly = [
+  {"title":"Misterio triste","length":229752,"file":"misterio-triste.mp3","cover":"misterio-triste.jpg","tone":"#404048","composer":"Luis Fader",
+   "from":"2026-12-20","atUtc":"20:00"}
+];
