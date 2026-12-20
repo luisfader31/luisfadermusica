@@ -119,7 +119,8 @@ const tracks = [
   {"title":"Pasiones dramáticas (Драматические страсти)","length":199880,"file":"ost-radio-ru-1-pasiones-dramaticas.mp3","cover":"album-radio-fader-ru.jpg","tone":"#372930","composer":"Luis Fader"},
   {"title":"Amor sin límites","length":182720,"file":"ost-radio-es-1-amor-sin-limites.mp3","cover":"album-radio-fader-es.jpg","tone":"#3a2a2e","composer":"Luis Fader"},
   {"title":"Danza del amor","length":184560,"file":"ost-radio-es-1-danza-del-amor.mp3","cover":"ost-radio-es-1-danza-del-amor.jpg","tone":"#4e3a3c","composer":"Luis Fader"},
-  {"title":"Balalaika rap","length":134016,"file":"balalaika-rap.mp3","cover":"logo.svg","tone":"#422b30","composer":"Luis Fader"}
+  {"title":"Balalaika rap","length":134016,"file":"balalaika-rap.mp3","cover":"logo.svg","tone":"#422b30","composer":"Luis Fader"},
+  {"title":"La batalla","length":199656,"file":"la-batalla.mp3","cover":"la-batalla.jpg","tone":"#3a3428","composer":"Luis Fader"}
 ];
 
 // Composiciones que suenan una vez por noche, fuera de la rotación.
