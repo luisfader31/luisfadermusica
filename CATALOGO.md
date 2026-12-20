@@ -1,8 +1,8 @@
 # Radio Fader Instrumental
 
-**Compositor de las 116 obras · Luis Fader**
+**Compositor de las 117 obras · Luis Fader**
 
-La música dura 5 horas, 54 minutos y 51 segundos. Con los doce pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 5 horas, 55 minutos y 57 segundos. Cada composición suena una vez por vuelta. El orden cambia al terminar cada vuelta.
+La música dura 5 horas, 57 minutos y 5 segundos. Con los doce pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 5 horas, 58 minutos y 11 segundos. Cada composición suena una vez por vuelta. El orden cambia al terminar cada vuelta.
 
 [Escuchar en español](https://luisfader31.github.io/luisfadermusica/?lang=es) · [Слушать на русском](https://luisfader31.github.io/luisfadermusica/?lang=ru)
 
@@ -233,3 +233,4 @@ Estas cinco también figuran en el catálogo de origen. Se conserva la copia que
 | Latidos del violín | 4:00 |
 | Locos de amor | 2:47 |
 | Las tres Marías | 2:32 |
+| Balalaika rap | 2:14 |
