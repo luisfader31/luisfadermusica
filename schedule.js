@@ -1,7 +1,7 @@
 'use strict';
 
 // Un único reloj UTC y una permutación por vuelta, sin estado por oyente.
-function createSchedule(library) {
+function createSchedule(library, nightly = []) {
   const spot = {
     isSpot:true, title:'Radio Fader Instrumental', file:'spot-radio-fader-instrumental.mp3',
     length:5486, cover:'logo.svg', tone:'#422b30'
@@ -59,7 +59,7 @@ function createSchedule(library) {
     return program;
   }
 
-  return function schedule(now) {
+  const rotation = function schedule(now) {
     const cycle = Math.floor((now - epoch) / cycleMs);
     let round = firstRound + cycle;
     let start = epoch + cycle * cycleMs;
@@ -78,5 +78,70 @@ function createSchedule(library) {
       cursor += list[i].length;
     }
     return {track, start, end:start + track.length, offset:(now - start) / 1000, next};
+  };
+
+  // Temas nocturnos fijos (tracks.js → nightly): suenan una vez por día al terminar
+  // el tema que esté al aire a la hora indicada. La rotación se detiene mientras tanto
+  // (reloj virtual = ahora − duración de los fijos ya emitidos) y después sigue donde estaba.
+  // Con varios fijos se encadenan en el orden de nightly a partir de la misma hora.
+  const DAY = 24 * 60 * 60 * 1000;
+  const fixed = nightly.length ? nightly : null;
+  if (!fixed) return rotation;
+  const [h, m] = fixed[0].atUtc.split(':').map(Number);
+  const from = Date.parse(fixed[0].from + 'T00:00:00Z');
+  const at = (h * 60 + m) * 60 * 1000;
+  const fixedMs = fixed.reduce((sum, t) => sum + t.length, 0);
+  const starts = new Map();
+  // Inicio real de la emisión del día d (0 = primer día).
+  function playStart(d) {
+    if (starts.has(d)) return starts.get(d);
+    const r = rotation(from + d * DAY + at - d * fixedMs);
+    const value = (r.offset > 0 ? r.end : r.start) + d * fixedMs;
+    starts.set(d, value);
+    if (starts.size > 8) starts.delete(starts.keys().next().value);
+    return value;
+  }
+  const shift = (item, ms) => ({track:item.track, start:item.start + ms});
+  // Programa fijo del día d como lista {track, start}.
+  const fixedItems = d => {
+    let t = playStart(d);
+    return fixed.map(track => { const item = {track, start:t}; t += track.length; return item; });
+  };
+
+  return function schedule(now) {
+    const d = Math.floor((now - from) / DAY);
+    if (d < 0 && now < playStart(0)) {
+      const r = rotation(now);
+      return {...r, next:[...r.next]};
+    }
+    // ¿Está sonando un fijo (del día d o de la víspera)?
+    for (const k of [d, d - 1]) {
+      if (k < 0) continue;
+      const s = playStart(k);
+      if (now >= s && now < s + fixedMs) {
+        const items = fixedItems(k);
+        const i = items.findIndex(x => now < x.start + x.track.length);
+        const cur = items[i];
+        const after = rotation(s - k * fixedMs);
+        const rest = [{track:after.track, start:after.start}, ...after.next].map(x => shift(x, (k + 1) * fixedMs));
+        const next = [...items.slice(i + 1), ...rest].slice(0, 3);
+        return {track:cur.track, start:cur.start, end:cur.start + cur.track.length,
+          offset:(now - cur.start) / 1000, next};
+      }
+    }
+    const done = Math.max(d, 0) + (d >= 0 && now >= playStart(d) + fixedMs ? 1 : 0);
+    const r = rotation(now - done * fixedMs);
+    const upcoming = playStart(done);
+    const next = [];
+    let extra = done * fixedMs;
+    for (const x of r.next) {
+      if (extra === done * fixedMs && x.start + done * fixedMs >= upcoming - 1) {
+        next.push(...fixedItems(done));
+        extra += fixedMs;
+      }
+      next.push(shift(x, extra));
+    }
+    return {track:r.track, start:r.start + done * fixedMs, end:r.end + done * fixedMs,
+      offset:r.offset, next:next.slice(0, 3)};
   };
 }
