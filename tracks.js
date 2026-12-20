@@ -120,7 +120,9 @@ const tracks = [
   {"title":"Amor sin límites","length":182720,"file":"ost-radio-es-1-amor-sin-limites.mp3","cover":"album-radio-fader-es.jpg","tone":"#3a2a2e","composer":"Luis Fader"},
   {"title":"Danza del amor","length":184560,"file":"ost-radio-es-1-danza-del-amor.mp3","cover":"ost-radio-es-1-danza-del-amor.jpg","tone":"#4e3a3c","composer":"Luis Fader"},
   {"title":"Balalaika rap","length":134016,"file":"balalaika-rap.mp3","cover":"logo.svg","tone":"#422b30","composer":"Luis Fader"},
-  {"title":"La batalla","length":199656,"file":"la-batalla.mp3","cover":"la-batalla.jpg","tone":"#3a3428","composer":"Luis Fader"}
+  {"title":"La batalla","length":199656,"file":"la-batalla.mp3","cover":"la-batalla.jpg","tone":"#3a3428","composer":"Luis Fader"},
+  {"title":"Manifiesto musical de amor","length":229992,"file":"manifiesto-musical-de-amor.mp3","cover":"manifiesto-musical-de-amor.jpg","tone":"#402b30","composer":"Luis Fader"},
+  {"title":"Manifiesto musical de amor II","length":180000,"file":"manifiesto-musical-de-amor-ii.mp3","cover":"manifiesto-musical-de-amor-ii.jpg","tone":"#4a432c","composer":"Luis Fader"}
 ];
 
 // Composiciones que suenan una vez por día a hora fija, fuera de la rotación.
