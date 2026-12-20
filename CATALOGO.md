@@ -1,8 +1,8 @@
 # Radio Fader Instrumental
 
-**Compositor de las 117 obras · Luis Fader**
+**Compositor de las 119 obras · Luis Fader**
 
-La música dura 5 horas, 57 minutos y 5 segundos. Con los doce pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 5 horas, 58 minutos y 11 segundos. Cada composición suena una vez por vuelta. El orden cambia al terminar cada vuelta.
+La música dura 6 horas, 4 minutos y 20 segundos. Con los doce pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 6 horas, 5 minutos y 26 segundos. Cada composición suena una vez por vuelta. El orden cambia al terminar cada vuelta.
 
 [Escuchar en español](https://luisfader31.github.io/luisfadermusica/?lang=es) · [Слушать на русском](https://luisfader31.github.io/luisfadermusica/?lang=ru)
 
@@ -104,6 +104,13 @@ El [catálogo de origen](https://github.com/luisfader/luisfadermusica/blob/7d805
 | Страсти | 2:53 |
 | Страсти (Versión de combate) | 2:18 |
 | Объятия душ | 4:51 |
+
+### Предчувствие 2.3
+
+| Composición | Duración |
+|---|---:|
+| Tu regreso | 3:20 |
+| Ausente y presente | 3:55 |
 
 ### Ondas de amor
 
