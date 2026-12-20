@@ -123,10 +123,16 @@ const tracks = [
   {"title":"La batalla","length":199656,"file":"la-batalla.mp3","cover":"la-batalla.jpg","tone":"#3a3428","composer":"Luis Fader"}
 ];
 
-// Composiciones que suenan una vez por noche, fuera de la rotación.
+// Composiciones que suenan una vez por día a hora fija, fuera de la rotación.
 // Luis, 19/12/2026: «Misterio triste» todas las noches (desde el 20/12) a las 23:00 de Moscú (20:00 UTC);
 // entra al terminar el tema que esté sonando a esa hora.
 const nightly = [
   {"title":"Misterio triste","length":229752,"file":"misterio-triste.mp3","cover":"misterio-triste.jpg","tone":"#404048","composer":"Luis Fader",
-   "from":"2026-12-20","atUtc":"20:00"}
+   "from":"2026-12-20","atUtc":"20:00"},
+  // Luis, 20/12/2026: «Madrugada» y luego «Placer de la alegría» todas las madrugadas
+  // (desde el 21/12) a las 03:00 de Moscú (00:00 UTC), al terminar el tema que esté sonando.
+  {"title":"Madrugada","length":219960,"file":"madrugada.mp3","cover":"madrugada.jpg","tone":"#353a45","composer":"Luis Fader",
+   "from":"2026-12-21","atUtc":"00:00"},
+  {"title":"Placer de la alegría","length":133632,"file":"placer-de-la-alegria.mp3","cover":"placer-de-la-alegria.jpg","tone":"#3c3440","composer":"Luis Fader",
+   "from":"2026-12-21","atUtc":"00:00"}
 ];
