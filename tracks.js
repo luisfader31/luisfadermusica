@@ -73,6 +73,7 @@ const tracks = [
   {"title":"Объятия душ","length":290960,"file":"ost-predchuvstvie-1-obyatiya-dush.mp3","cover":"ost-predchuvstvie-1-obyatiya-dush.jpg","tone":"#464350","composer":"Luis Fader"},
   {"title":"Tu regreso","length":200016,"file":"ost-predchuvstvie-2-3-tu-regreso.mp3","cover":"ost-predchuvstvie-2-3-tu-regreso.jpg","tone":"#3d1a1c","composer":"Luis Fader"},
   {"title":"Ausente y presente","length":235128,"file":"ost-predchuvstvie-2-3-ausente-y-presente.mp3","cover":"ost-predchuvstvie-2-3-ausente-y-presente.jpg","tone":"#4a2026","composer":"Luis Fader"},
+  {"title":"Pasiones (Presentimiento)","length":217656,"file":"ost-predchuvstvie-pasiones-presentimiento.mp3","cover":"ost-predchuvstvie-pasiones-presentimiento.jpg","tone":"#3d2a24","composer":"Luis Fader"},
   {"title":"Caricias","length":219400,"file":"ost-ondas-1-caricias.mp3","cover":"ost-ondas-1-caricias.jpg","tone":"#382336","composer":"Luis Fader"},
   {"title":"Хрустальные сны","length":228800,"file":"ost-zvezdy-1-khrustalnye-sny.mp3","cover":"ost-zvezdy-1-khrustalnye-sny.jpg","tone":"#333a4f","composer":"Luis Fader"},
   {"title":"Звёздные чувства","length":211520,"file":"ost-zvezdy-1-zvyozdnye-chuvstva.mp3","cover":"ost-zvezdy-1-zvyozdnye-chuvstva.jpg","tone":"#3a394f","composer":"Luis Fader"},
