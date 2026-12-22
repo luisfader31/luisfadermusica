@@ -122,7 +122,9 @@ const tracks = [
   {"title":"Balalaika rap","length":134016,"file":"balalaika-rap.mp3","cover":"logo.svg","tone":"#422b30","composer":"Luis Fader"},
   {"title":"La batalla","length":199656,"file":"la-batalla.mp3","cover":"la-batalla.jpg","tone":"#3a3428","composer":"Luis Fader"},
   {"title":"Manifiesto musical de amor","length":229992,"file":"manifiesto-musical-de-amor.mp3","cover":"manifiesto-musical-de-amor.jpg","tone":"#402b30","composer":"Luis Fader"},
-  {"title":"Manifiesto musical de amor II","length":180000,"file":"manifiesto-musical-de-amor-ii.mp3","cover":"manifiesto-musical-de-amor-ii.jpg","tone":"#4a432c","composer":"Luis Fader"}
+  {"title":"Manifiesto musical de amor II","length":180000,"file":"manifiesto-musical-de-amor-ii.mp3","cover":"manifiesto-musical-de-amor-ii.jpg","tone":"#4a432c","composer":"Luis Fader"},
+  {"title":"Mirada de mujer","length":262560,"file":"mirada-de-mujer.mp3","cover":"mirada-de-mujer.jpg","tone":"#1d4a5c","composer":"Luis Fader"},
+  {"title":"Годы без тебя","length":200568,"file":"gody-bez-tebya.mp3","cover":"gody-bez-tebya.jpg","tone":"#22375f","composer":"Luis Fader"}
 ];
 
 // Composiciones que suenan una vez por día a hora fija, fuera de la rotación.
