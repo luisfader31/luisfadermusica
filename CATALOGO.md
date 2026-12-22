@@ -1,8 +1,8 @@
 # Radio Fader Instrumental
 
-**Compositor de las 128 obras · Luis Fader**
+**Compositor de las 150 obras · Luis Fader**
 
-La música dura 6 horas, 36 minutos y 54 segundos. Con los trece pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 6 horas, 38 minutos y 6 segundos. Cada composición suena una vez por vuelta. El orden cambia al terminar cada vuelta.
+La música dura 7 horas, 53 minutos y 34 segundos. Con los dieciséis pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 7 horas, 55 minutos y 2 segundos. Cada composición suena una vez por vuelta. El orden cambia al terminar cada vuelta.
 
 [Escuchar en español](https://luisfader31.github.io/luisfadermusica/?lang=es) · [Слушать на русском](https://luisfader31.github.io/luisfadermusica/?lang=ru)
 
@@ -250,3 +250,25 @@ Estas cinco también figuran en el catálogo de origen. Se conserva la copia que
 | Pasión en el frío | 4:12 |
 | Recuerdos en la niebla | 2:59 |
 | Fuerte amor | 3:53 |
+| Маг, I Аркан | 3:13 |
+| Верховная жрица, II Аркан | 4:54 |
+| Императрица, III Аркан | 4:20 |
+| Император, IV Аркан | 4:46 |
+| Верховный жрец, V Аркан | 2:48 |
+| Влюблённые, VI Аркан | 3:28 |
+| Колесница, VII Аркан | 3:59 |
+| Справедливость, VIII Аркан | 4:00 |
+| Отшельник, IX Аркан | 3:16 |
+| Колесо Фортуны, X Аркан | 4:17 |
+| Сила, XI Аркан | 4:32 |
+| Повешенный, XII Аркан | 3:17 |
+| Смерть, XIII Аркан | 3:13 |
+| Гармония | 3:19 |
+| Дьявол, XV Аркан | 1:55 |
+| Башня, XVI Аркан | 2:29 |
+| Звезда, XVII Аркан | 3:25 |
+| Луна, XVIII Аркан | 3:04 |
+| Солнце, XIX Аркан | 2:56 |
+| Энергия феникса | 2:55 |
+| Энергия мира | 3:31 |
+| Энергия ребёнка | 3:03 |
