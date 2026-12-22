@@ -136,5 +136,11 @@ const nightly = [
   {"title":"Madrugada","length":219960,"file":"madrugada.mp3","cover":"madrugada.jpg","tone":"#353a45","composer":"Luis Fader",
    "from":"2026-12-21","atUtc":"00:00"},
   {"title":"Placer de la alegría","length":133632,"file":"placer-de-la-alegria.mp3","cover":"placer-de-la-alegria.jpg","tone":"#3c3440","composer":"Luis Fader",
-   "from":"2026-12-21","atUtc":"00:00"}
+   "from":"2026-12-21","atUtc":"00:00"},
+  // Luis, 22/12/2026: «Invierno tímido» dos veces por día (desde el 22/12), a las 10:00 y a las 16:00
+  // de Moscú (07:00 y 13:00 UTC), al terminar el tema que esté sonando.
+  {"title":"Invierno tímido","length":290328,"file":"invierno-timido.mp3","cover":"invierno-timido.jpg","tone":"#2c3757","composer":"Luis Fader",
+   "from":"2026-12-22","atUtc":"07:00"},
+  {"title":"Invierno tímido","length":290328,"file":"invierno-timido.mp3","cover":"invierno-timido.jpg","tone":"#2c3757","composer":"Luis Fader",
+   "from":"2026-12-22","atUtc":"13:00"}
 ];
