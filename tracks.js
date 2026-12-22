@@ -127,7 +127,29 @@ const tracks = [
   {"title":"Годы без тебя","length":200568,"file":"gody-bez-tebya.mp3","cover":"gody-bez-tebya.jpg","tone":"#22375f","composer":"Luis Fader"},
   {"title":"Pasión en el frío","length":251808,"file":"pasion-en-el-frio.mp3","cover":"pasion-en-el-frio.jpg","tone":"#2b3f52","composer":"Luis Fader"},
   {"title":"Recuerdos en la niebla","length":179208,"file":"recuerdos-en-la-niebla.mp3","cover":"recuerdos-en-la-niebla.jpg","tone":"#39424a","composer":"Luis Fader"},
-  {"title":"Fuerte amor","length":232594,"file":"fuerte-amor.mp3","cover":"album-radio-fader-es.jpg","tone":"#3a2a2e","composer":"Luis Fader"}
+  {"title":"Fuerte amor","length":232594,"file":"fuerte-amor.mp3","cover":"album-radio-fader-es.jpg","tone":"#3a2a2e","composer":"Luis Fader"},
+  {"title":"Маг, I Аркан","length":193032,"file":"tarot-01-mag.mp3","cover":"tarot-01-mag.svg","tone":"#241a3d","composer":"Luis Fader"},
+  {"title":"Верховная жрица, II Аркан","length":294048,"file":"tarot-02-verhovnaya-zhritsa.mp3","cover":"tarot-02-verhovnaya-zhritsa.svg","tone":"#1b2748","composer":"Luis Fader"},
+  {"title":"Императрица, III Аркан","length":259800,"file":"tarot-03-imperatritsa.mp3","cover":"tarot-03-imperatritsa.svg","tone":"#3a1c3c","composer":"Luis Fader"},
+  {"title":"Император, IV Аркан","length":286080,"file":"tarot-04-imperator.mp3","cover":"tarot-04-imperator.svg","tone":"#401f26","composer":"Luis Fader"},
+  {"title":"Верховный жрец, V Аркан","length":168192,"file":"tarot-05-verhovnyj-zhrets.mp3","cover":"tarot-05-verhovnyj-zhrets.svg","tone":"#2a1f45","composer":"Luis Fader"},
+  {"title":"Влюблённые, VI Аркан","length":208392,"file":"tarot-06-vlyublyonnye.mp3","cover":"tarot-06-vlyublyonnye.svg","tone":"#45203a","composer":"Luis Fader"},
+  {"title":"Колесница, VII Аркан","length":239040,"file":"tarot-07-kolesnitsa.mp3","cover":"tarot-07-kolesnitsa.svg","tone":"#1c2f45","composer":"Luis Fader"},
+  {"title":"Справедливость, VIII Аркан","length":239640,"file":"tarot-08-spravedlivost.mp3","cover":"tarot-08-spravedlivost.svg","tone":"#22303a","composer":"Luis Fader"},
+  {"title":"Отшельник, IX Аркан","length":196464,"file":"tarot-09-otshelnik.mp3","cover":"tarot-09-otshelnik.svg","tone":"#1d2238","composer":"Luis Fader"},
+  {"title":"Колесо Фортуны, X Аркан","length":256632,"file":"tarot-10-koleso-fortuny.mp3","cover":"tarot-10-koleso-fortuny.svg","tone":"#2f1f48","composer":"Luis Fader"},
+  {"title":"Сила, XI Аркан","length":272040,"file":"tarot-11-sila.mp3","cover":"tarot-11-sila.svg","tone":"#43281c","composer":"Luis Fader"},
+  {"title":"Повешенный, XII Аркан","length":196968,"file":"tarot-12-poveshennyj.mp3","cover":"tarot-12-poveshennyj.svg","tone":"#18323a","composer":"Luis Fader"},
+  {"title":"Смерть, XIII Аркан","length":192960,"file":"tarot-13-smert.mp3","cover":"tarot-13-smert.svg","tone":"#1e1a22","composer":"Luis Fader"},
+  {"title":"Гармония","length":198840,"file":"tarot-14-garmoniya.mp3","cover":"tarot-14-garmoniya.svg","tone":"#1c3a3b","composer":"Luis Fader"},
+  {"title":"Дьявол, XV Аркан","length":115056,"file":"tarot-15-dyavol.mp3","cover":"tarot-15-dyavol.svg","tone":"#3d1418","composer":"Luis Fader"},
+  {"title":"Башня, XVI Аркан","length":148704,"file":"tarot-16-bashnya.mp3","cover":"tarot-16-bashnya.svg","tone":"#2c1c2c","composer":"Luis Fader"},
+  {"title":"Звезда, XVII Аркан","length":205272,"file":"tarot-17-zvezda.mp3","cover":"tarot-17-zvezda.svg","tone":"#152a4c","composer":"Luis Fader"},
+  {"title":"Луна, XVIII Аркан","length":183840,"file":"tarot-18-luna.mp3","cover":"tarot-18-luna.svg","tone":"#1a1f42","composer":"Luis Fader"},
+  {"title":"Солнце, XIX Аркан","length":175728,"file":"tarot-19-solntse.mp3","cover":"tarot-19-solntse.svg","tone":"#4a2f17","composer":"Luis Fader"},
+  {"title":"Энергия феникса","length":174912,"file":"tarot-20-energiya-feniksa.mp3","cover":"tarot-20-energiya-feniksa.svg","tone":"#47201a","composer":"Luis Fader"},
+  {"title":"Энергия мира","length":210552,"file":"tarot-21-energiya-mira.mp3","cover":"tarot-21-energiya-mira.svg","tone":"#173540","composer":"Luis Fader"},
+  {"title":"Энергия ребёнка","length":183360,"file":"tarot-22-energiya-rebyonka.mp3","cover":"tarot-22-energiya-rebyonka.svg","tone":"#2a2850","composer":"Luis Fader"}
 ];
 
 // Composiciones que suenan una vez por día a hora fija, fuera de la rotación.
