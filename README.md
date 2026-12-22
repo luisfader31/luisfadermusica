@@ -1,10 +1,10 @@
 # Radio Fader · Instrumental
 
-**Luis Fader es el autor de las 123 composiciones.** Cada MP3 musical incluye su nombre en la etiqueta de compositor.
+**Luis Fader es el autor de las 125 composiciones.** Cada MP3 musical incluye su nombre en la etiqueta de compositor.
 
 [Español](https://luisfader31.github.io/luisfadermusica/?lang=es) · [Русский](https://luisfader31.github.io/luisfadermusica/?lang=ru)
 
-El selector ES / RU cambia el idioma sin interrumpir el audio. El navegador recuerda la elección. La programación de las 123 grabaciones continúa las 24 horas. El reproductor muestra el tema al aire y tres próximos títulos en la hora local de cada oyente. Se puede escuchar, pausar, silenciar y regular el volumen.
+El selector ES / RU cambia el idioma sin interrumpir el audio. El navegador recuerda la elección. La programación de las 125 grabaciones continúa las 24 horas. El reproductor muestra el tema al aire y tres próximos títulos en la hora local de cada oyente. Se puede escuchar, pausar, silenciar y regular el volumen.
 
 [Consultar el catálogo de la radio](CATALOGO.md)
 
@@ -37,7 +37,7 @@ Subí el contenido de esta carpeta a la raíz del repositorio. La web está list
 ## Funcionamiento
 
 - `tracks.js` contiene los títulos originales, el compositor, las rutas y las duraciones en milisegundos. La reproducción usa el audio nativo del navegador. Las imágenes provienen de los MP3 y de las portadas de los discos del catálogo. La de «Te amaré» se creó para la emisora.
-- `schedule.js` calcula la programación a partir del tiempo UTC. Una vuelta dura 6 horas, 19 minutos y 19 segundos, incluidas las identificaciones. Cada tema aparece una vez por vuelta y cambia el orden sin repetir el último al empezar la siguiente.
+- `schedule.js` calcula la programación a partir del tiempo UTC. Una vuelta dura 6 horas, 27 minutos y 2 segundos, incluidas las identificaciones. Cada tema aparece una vez por vuelta y cambia el orden sin repetir el último al empezar la siguiente.
 - Temas a hora fija (`nightly` en `tracks.js`), fuera de la rotación: «Misterio triste» cada noche a las 23:00 de Moscú (20:00 UTC), «Madrugada» seguida de «Placer de la alegría» cada madrugada a las 03:00 de Moscú (00:00 UTC), e «Invierno tímido» todos los días a las 10:00 y a las 16:00 de Moscú (07:00 y 13:00 UTC). Entran al terminar el tema que suena a esa hora; la rotación se detiene mientras tanto y después sigue donde estaba.
 - `switcher.js` agrega el botón **Cambiar de radio** en la cabecera, con todas las emisoras de Radio Fader (`luisfader.github.io/radiofader`). Para sumar una, agregar una línea a `STATIONS`.
 - `radio.js` toma muestras de la hora del servidor desde el mismo sitio. Si faltan, usa la última referencia válida o la hora del dispositivo. Ajusta la reproducción al entrar, al volver de una pausa y tras una interrupción. Solicita la precarga nativa del siguiente tema en los navegadores compatibles, salvo en modo de ahorro de datos. Si el audio deja de avanzar, vuelve a sintonizar mientras el oyente siga conectado y no haya pulsado pausa.
