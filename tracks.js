@@ -124,7 +124,9 @@ const tracks = [
   {"title":"Manifiesto musical de amor","length":229992,"file":"manifiesto-musical-de-amor.mp3","cover":"manifiesto-musical-de-amor.jpg","tone":"#402b30","composer":"Luis Fader"},
   {"title":"Manifiesto musical de amor II","length":180000,"file":"manifiesto-musical-de-amor-ii.mp3","cover":"manifiesto-musical-de-amor-ii.jpg","tone":"#4a432c","composer":"Luis Fader"},
   {"title":"Mirada de mujer","length":262560,"file":"mirada-de-mujer.mp3","cover":"mirada-de-mujer.jpg","tone":"#1d4a5c","composer":"Luis Fader"},
-  {"title":"Годы без тебя","length":200568,"file":"gody-bez-tebya.mp3","cover":"gody-bez-tebya.jpg","tone":"#22375f","composer":"Luis Fader"}
+  {"title":"Годы без тебя","length":200568,"file":"gody-bez-tebya.mp3","cover":"gody-bez-tebya.jpg","tone":"#22375f","composer":"Luis Fader"},
+  {"title":"Pasión en el frío","length":251808,"file":"pasion-en-el-frio.mp3","cover":"pasion-en-el-frio.jpg","tone":"#2b3f52","composer":"Luis Fader"},
+  {"title":"Recuerdos en la niebla","length":179208,"file":"recuerdos-en-la-niebla.mp3","cover":"recuerdos-en-la-niebla.jpg","tone":"#39424a","composer":"Luis Fader"}
 ];
 
 // Composiciones que suenan una vez por día a hora fija, fuera de la rotación.

@@ -1,8 +1,8 @@
 # Radio Fader Instrumental
 
-**Compositor de las 125 obras · Luis Fader**
+**Compositor de las 127 obras · Luis Fader**
 
-La música dura 6 horas, 25 minutos y 51 segundos. Con los trece pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 6 horas, 27 minutos y 2 segundos. Cada composición suena una vez por vuelta. El orden cambia al terminar cada vuelta.
+La música dura 6 horas, 33 minutos y 2 segundos. Con los trece pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 6 horas, 34 minutos y 13 segundos. Cada composición suena una vez por vuelta. El orden cambia al terminar cada vuelta.
 
 [Escuchar en español](https://luisfader31.github.io/luisfadermusica/?lang=es) · [Слушать на русском](https://luisfader31.github.io/luisfadermusica/?lang=ru)
 
@@ -247,3 +247,5 @@ Estas cinco también figuran en el catálogo de origen. Se conserva la copia que
 | Manifiesto musical de amor II | 3:00 |
 | Mirada de mujer | 4:23 |
 | Годы без тебя | 3:21 |
+| Pasión en el frío | 4:12 |
+| Recuerdos en la niebla | 2:59 |
