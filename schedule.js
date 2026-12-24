@@ -1,7 +1,7 @@
 'use strict';
 
 // Un único reloj UTC y una permutación por vuelta, sin estado por oyente.
-function createSchedule(library, nightly = []) {
+function createSchedule(library, nightly = [], nightPool = null) {
   const spot = {
     isSpot:true, title:'Radio Fader Instrumental', file:'spot-radio-fader-instrumental.mp3',
     length:5486, cover:'logo.svg', tone:'#422b30'
@@ -84,74 +84,105 @@ function createSchedule(library, nightly = []) {
   // al terminar el tema que esté al aire a su hora atUtc. La rotación se detiene mientras
   // tanto (reloj virtual = ahora − duración de los fijos ya emitidos) y después sigue donde
   // estaba. Los fijos con la misma hora se encadenan en el orden de nightly (y comparten from).
-  if (!nightly.length) return rotation;
-  const DAY = 24 * 60 * 60 * 1000;
+  // Temas de noche (nightPool): todos suenan una vez por noche, uno en cada horario atUtc,
+  // con un orden que cambia cada noche. La noche va de mediodía a mediodía UTC.
+  if (!nightly.length && !nightPool) return rotation;
+  const DAY = 24 * 60 * 60 * 1000, NOON = DAY / 2;
+  const clock = text => {
+    const [h, m] = text.split(':').map(Number);
+    return (h * 60 + m) * 60 * 1000;
+  };
+  const dayOf = date => Math.floor(Date.parse(date + 'T00:00:00Z') / DAY);
   const slots = [];
   for (const track of nightly) {
-    const [h, m] = track.atUtc.split(':').map(Number);
-    const at = (h * 60 + m) * 60 * 1000;
+    const at = clock(track.atUtc);
     let slot = slots.find(s => s.at === at);
-    if (!slot) slots.push(slot = {at, fromDay:Math.floor(Date.parse(track.from + 'T00:00:00Z') / DAY),
-      tracks:[], length:0});
+    if (!slot) slots.push(slot = {at, fromDay:dayOf(track.from), tracks:[], length:0});
     slot.tracks.push(track);
     slot.length += track.length;
   }
-  slots.sort((a, b) => a.at - b.at);
+
+  // Horarios de la noche como distancia al mediodía UTC, y suma de todos sus temas.
+  const hours = nightPool ? nightPool.atUtc.map(t => (clock(t) + NOON) % DAY).sort((a, b) => a - b) : [];
+  const firstNight = nightPool ? dayOf(nightPool.from) : 0;
+  const nightMs = nightPool ? nightPool.tracks.reduce((sum, t) => sum + t.length, 0) : 0;
+  const nights = new Map();
+  function nightOrder(night) {
+    if (nights.has(night)) return nights.get(night);
+    let seed = (night ^ 0x2c1b3c6d) >>> 0;
+    const random = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const list = [...nightPool.tracks];
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    nights.set(night, list);
+    if (nights.size > 6) nights.delete(nights.keys().next().value);
+    return list;
+  }
 
   // Duración total de los fijos cuya hora es anterior al instante w.
-  const before = w => slots.reduce((sum, s) =>
-    sum + s.length * Math.max(0, Math.ceil((w - s.at) / DAY) - s.fromDay), 0);
+  function before(w) {
+    let total = slots.reduce((sum, s) =>
+      sum + s.length * Math.max(0, Math.ceil((w - s.at) / DAY) - s.fromDay), 0);
+    const night = Math.floor((w - NOON) / DAY);
+    if (nightPool && night >= firstNight) {
+      total += (night - firstNight) * nightMs;
+      nightOrder(night).forEach((track, i) => {
+        if (night * DAY + NOON + hours[i] < w) total += track.length;
+      });
+    }
+    return total;
+  }
   const starts = new Map();
   // Emisiones de los días day-1 a day+1, en orden, con su inicio real.
   function around(day) {
     const list = [];
-    for (let k = day - 1; k <= day + 1; k++) for (const s of slots) {
-      if (k < s.fromDay) continue;
-      const wall = k * DAY + s.at, key = k + ':' + s.at;
-      if (!starts.has(key)) {
-        const cum = before(wall);
-        const r = rotation(wall - cum);
-        starts.set(key, (r.offset > 0 ? r.end : r.start) + cum);
-        if (starts.size > 24) starts.delete(starts.keys().next().value);
+    for (let k = day - 1; k <= day + 1; k++) {
+      for (const s of slots) if (k >= s.fromDay) list.push({slot:s, wall:k * DAY + s.at});
+      if (nightPool && k >= firstNight) nightOrder(k).forEach((track, i) =>
+        list.push({slot:{tracks:[track], length:track.length}, wall:k * DAY + NOON + hours[i]}));
+    }
+    list.sort((a, b) => a.wall - b.wall);
+    for (const e of list) {
+      if (!starts.has(e.wall)) {
+        const cum = before(e.wall);
+        const r = rotation(e.wall - cum);
+        starts.set(e.wall, (r.offset > 0 ? r.end : r.start) + cum);
+        if (starts.size > 200) starts.delete(starts.keys().next().value);
       }
-      list.push({slot:s, wall, start:starts.get(key)});
+      e.start = starts.get(e.wall);
     }
     return list;
   }
-  const shift = (item, ms) => ({track:item.track, start:item.start + ms});
-  const items = e => {
-    let t = e.start;
-    return e.slot.tracks.map(track => { const item = {track, start:t}; t += track.length; return item; });
-  };
+
+  // Qué suena en el instante now: un fijo o la rotación, corrida por los fijos ya emitidos.
+  function onAir(now) {
+    const list = around(Math.floor(now / DAY));
+    const prev = list.filter(e => e.start <= now).pop();
+    if (prev && now < prev.start + prev.slot.length) {
+      let start = prev.start;
+      for (const track of prev.slot.tracks) {
+        if (now < start + track.length) return {track, start, end:start + track.length};
+        start += track.length;
+      }
+    }
+    const done = prev ? before(prev.wall) + prev.slot.length : before(list.length ? list[0].wall : now);
+    const r = rotation(now - done);
+    return {track:r.track, start:r.start + done, end:r.end + done};
+  }
 
   return function schedule(now) {
-    const list = around(Math.floor(now / DAY));
-    let p = -1;
-    while (p + 1 < list.length && list[p + 1].start <= now) p++;
-    const prev = list[p], upcoming = list[p + 1];
-    const done = prev ? before(prev.wall) + prev.slot.length : before(list.length ? list[0].wall : now);
-    // ¿Está sonando un fijo?
-    if (prev && now < prev.start + prev.slot.length) {
-      const fixed = items(prev);
-      const i = fixed.findIndex(x => now < x.start + x.track.length);
-      const cur = fixed[i];
-      const after = rotation(prev.start - before(prev.wall));
-      const rest = [{track:after.track, start:after.start}, ...after.next].map(x => shift(x, done));
-      const next = [...fixed.slice(i + 1), ...rest].slice(0, 3);
-      return {track:cur.track, start:cur.start, end:cur.start + cur.track.length,
-        offset:(now - cur.start) / 1000, next};
-    }
-    const r = rotation(now - done);
+    const {track, start, end} = onAir(now);
     const next = [];
-    let extra = done;
-    for (const x of r.next) {
-      if (upcoming && extra === done && x.start + done >= upcoming.start - 1) {
-        next.push(...items(upcoming));
-        extra += upcoming.slot.length;
-      }
-      next.push(shift(x, extra));
+    for (let at = end; next.length < 3;) {
+      const item = onAir(at);
+      next.push({track:item.track, start:item.start});
+      at = item.end;
     }
-    return {track:r.track, start:r.start + done, end:r.end + done,
-      offset:r.offset, next:next.slice(0, 3)};
+    return {track, start, end, offset:(now - start) / 1000, next};
   };
 }
