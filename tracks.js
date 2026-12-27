@@ -131,7 +131,8 @@ const tracks = [
   {"title":"Più dell'oro","length":177528,"file":"ost-maschera-1-27-piu-dell-oro.mp3","cover":"album-maschera-di-venezia.jpg","tone":"#3c3332","composer":"Luis Fader"},
   {"title":"Mongolfiera","length":209032,"file":"ost-maschera-1-28-mongolfiera.mp3","cover":"album-maschera-di-venezia.jpg","tone":"#3c3332","composer":"Luis Fader"},
   {"title":"Stretta a te","length":175621,"file":"ost-maschera-1-29-stretta-a-te.mp3","cover":"album-maschera-di-venezia.jpg","tone":"#3c3332","composer":"Luis Fader"},
-  {"title":"Busca tu mundo","length":124944,"file":"busca-tu-mundo.mp3","cover":"busca-tu-mundo.jpg","tone":"#3d3631","composer":"Luis Fader"}
+  {"title":"Busca tu mundo","length":124944,"file":"busca-tu-mundo.mp3","cover":"busca-tu-mundo.jpg","tone":"#3d3631","composer":"Luis Fader"},
+  {"title":"Pasiones silenciosas","length":203833,"file":"pasiones-silenciosas.mp3","cover":"album-radio-fader-es.jpg","tone":"#3a2a2e","composer":"Luis Fader"}
 ];
 
 // Composiciones que suenan una vez por día a hora fija, fuera de la rotación.
