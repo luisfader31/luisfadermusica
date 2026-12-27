@@ -1,8 +1,8 @@
 # Radio Fader Instrumental
 
-**Compositor de las 153 obras · Luis Fader**
+**Compositor de las 154 obras · Luis Fader**
 
-La música de la rotación (131 obras) dura 6 horas, 46 minutos y 17 segundos. Con los catorce pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 6 horas, 47 minutos y 33 segundos. Cada composición suena una vez por vuelta. Los 22 arcanos del tarot suenan aparte, una vez por noche, entre las 20:00 y las 05:00 de Moscú. El orden cambia al terminar cada vuelta.
+La música de la rotación (132 obras) dura 6 horas, 48 minutos y 22 segundos. Con los catorce pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 6 horas, 49 minutos y 38 segundos. Cada composición suena una vez por vuelta. Los 22 arcanos del tarot suenan aparte, una vez por noche, entre las 20:00 y las 05:00 de Moscú. El orden cambia al terminar cada vuelta.
 
 [Escuchar en español](https://luisfader31.github.io/luisfadermusica/?lang=es) · [Слушать на русском](https://luisfader31.github.io/luisfadermusica/?lang=ru)
 
@@ -260,6 +260,7 @@ Estas cinco también figuran en el catálogo de origen. Se conserva la copia que
 | Pasión en el frío | 4:12 |
 | Recuerdos en la niebla | 2:59 |
 | Fuerte amor | 3:53 |
+| Busca tu mundo | 2:05 |
 | Маг, I Аркан | 3:13 |
 | Верховная жрица, II Аркан | 4:54 |
 | Императрица, III Аркан | 4:20 |
