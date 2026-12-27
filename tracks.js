@@ -127,7 +127,10 @@ const tracks = [
   {"title":"Годы без тебя","length":200568,"file":"gody-bez-tebya.mp3","cover":"gody-bez-tebya.jpg","tone":"#22375f","composer":"Luis Fader"},
   {"title":"Pasión en el frío","length":251808,"file":"pasion-en-el-frio.mp3","cover":"pasion-en-el-frio.jpg","tone":"#2b3f52","composer":"Luis Fader"},
   {"title":"Recuerdos en la niebla","length":179208,"file":"recuerdos-en-la-niebla.mp3","cover":"recuerdos-en-la-niebla.jpg","tone":"#39424a","composer":"Luis Fader"},
-  {"title":"Fuerte amor","length":232594,"file":"fuerte-amor.mp3","cover":"album-radio-fader-es.jpg","tone":"#3a2a2e","composer":"Luis Fader"}
+  {"title":"Fuerte amor","length":232594,"file":"fuerte-amor.mp3","cover":"album-radio-fader-es.jpg","tone":"#3a2a2e","composer":"Luis Fader"},
+  {"title":"Più dell'oro","length":177528,"file":"ost-maschera-1-27-piu-dell-oro.mp3","cover":"album-maschera-di-venezia.jpg","tone":"#3c3332","composer":"Luis Fader"},
+  {"title":"Mongolfiera","length":209032,"file":"ost-maschera-1-28-mongolfiera.mp3","cover":"album-maschera-di-venezia.jpg","tone":"#3c3332","composer":"Luis Fader"},
+  {"title":"Stretta a te","length":175621,"file":"ost-maschera-1-29-stretta-a-te.mp3","cover":"album-maschera-di-venezia.jpg","tone":"#3c3332","composer":"Luis Fader"}
 ];
 
 // Composiciones que suenan una vez por día a hora fija, fuera de la rotación.

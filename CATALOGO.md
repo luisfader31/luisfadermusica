@@ -1,8 +1,8 @@
 # Radio Fader Instrumental
 
-**Compositor de las 150 obras · Luis Fader**
+**Compositor de las 153 obras · Luis Fader**
 
-La música de la rotación (128 obras) dura 6 horas, 36 minutos y 54 segundos. Con los trece pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 6 horas, 38 minutos y 6 segundos. Cada composición suena una vez por vuelta. Los 22 arcanos del tarot suenan aparte, una vez por noche, entre las 20:00 y las 05:00 de Moscú. El orden cambia al terminar cada vuelta.
+La música de la rotación (131 obras) dura 6 horas, 46 minutos y 17 segundos. Con los catorce pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 6 horas, 47 minutos y 33 segundos. Cada composición suena una vez por vuelta. Los 22 arcanos del tarot suenan aparte, una vez por noche, entre las 20:00 y las 05:00 de Moscú. El orden cambia al terminar cada vuelta.
 
 [Escuchar en español](https://luisfader31.github.io/luisfadermusica/?lang=es) · [Слушать на русском](https://luisfader31.github.io/luisfadermusica/?lang=ru)
 
@@ -207,6 +207,16 @@ El [catálogo de origen](https://github.com/luisfader/luisfadermusica/blob/7d805
 |---|---:|
 | Amor sin límites | 3:03 |
 | Danza del amor | 3:05 |
+
+## Canciones de *Maschera di Venezia*
+
+Cantadas en italiano, de la banda sonora de la novela (Итальянское настроение, Luis Fader).
+
+| Composición | Duración |
+|---|---:|
+| Più dell'oro | 2:58 |
+| Mongolfiera | 3:29 |
+| Stretta a te | 2:56 |
 
 ## Grabaciones que ya estaban en la radio
 
