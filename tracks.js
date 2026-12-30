@@ -89,16 +89,6 @@ const tracks = [
   {"title":"Твой Зов","length":181240,"file":"ost-severnaya-1-09.mp3","cover":"ost-severnaya-1-09.jpg","tone":"#2c3044","composer":"Luis Fader"},
   {"title":"Уголок в твоём сердце","length":259160,"file":"ost-severnaya-1-ugolok-v-tvoyom-serdce.mp3","cover":"ost-severnaya-1-ugolok-v-tvoyom-serdce.jpg","tone":"#4c4955","composer":"Luis Fader"},
   {"title":"Плач с севера","length":182400,"file":"ost-severnaya-2-01.mp3","cover":"ost-severnaya-2-01.jpg","tone":"#292129","composer":"Luis Fader"},
-  {"title":"Мелодия той ночи","length":28347,"file":"ost-severnaya-2-melodiya-nebesnaya.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
-  {"title":"Плач с севера (для фортепиано)","length":175636,"file":"ost-severnaya-2-02-dlya-fortepiano.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
-  {"title":"Фатерпедия","length":38534,"file":"ost-severnaya-2-03-faterpediya.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
-  {"title":"Дорога единорогов","length":31183,"file":"ost-severnaya-2-04-doroga-edinorogov.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
-  {"title":"Невидимая волна","length":18391,"file":"ost-severnaya-2-05-nevidimaya-volna.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
-  {"title":"Колыбельная Софии","length":45666,"file":"ost-severnaya-2-06-kolybelnaya.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
-  {"title":"Хранительница мелодии","length":53801,"file":"ost-severnaya-2-07-hranitelnitsa.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
-  {"title":"Скрипка и щит","length":37562,"file":"ost-severnaya-2-08-skripka-i-shchit.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
-  {"title":"Света","length":48988,"file":"ost-severnaya-2-09-sveta.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
-  {"title":"Северное сияние","length":74914,"file":"ost-severnaya-2-10-severnoe-siyanie.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
   {"title":"Резонанс любви","length":176680,"file":"ost-rezonans-1-rezonans-lyubvi.mp3","cover":"album-rezonans-lyubvi.jpg","tone":"#2f222f","composer":"Luis Fader"},
   {"title":"Сердце дракона","length":173560,"file":"ost-drakon-1-01-serdce-drakona.mp3","cover":"ost-drakon-1-01-serdce-drakona.jpg","tone":"#35262e","composer":"Luis Fader"},
   {"title":"Лети","length":158520,"file":"ost-drakon-1-02-leti.mp3","cover":"ost-drakon-1-02-leti.jpg","tone":"#443d3c","composer":"Luis Fader"},
@@ -159,10 +149,13 @@ const nightly = [
 // y las 05:00 de Moscú. Cada noche entran los 22, uno por horario y en un orden distinto,
 // al terminar el tema que esté sonando. Los horarios (UTC) dejan libres los de nightly:
 // tiene que haber tantos como temas, y ningún otro fijo a menos de 12 minutos (14 después de dos fijos seguidos).
+// Luis, 30/12/2026: diez piezas del disco «Плач с севера» también solo de noche, una vez cada una
+// (el tema principal sigue en la rotación). Suenan más suaves que el resto: −19 LUFS, sin notas que salten.
 const nightPool = {
   "from":"2026-12-24",
-  "atUtc":["17:00","17:24","17:48","18:12","18:36","19:00","19:24","19:48","20:12","20:36","21:00",
-    "21:24","21:48","22:12","22:36","23:00","23:24","23:48","00:14","00:38","01:02","01:26"],
+  "atUtc":["17:00","17:15","17:30","17:45","18:00","18:15","18:30","18:45","19:00","19:15","19:30",
+    "19:45","20:15","20:30","20:45","21:00","21:15","21:30","21:45","22:00","22:15","22:30",
+    "22:45","23:00","23:15","23:30","23:45","00:15","00:30","00:45","01:00","01:15"],
   "tracks":[
     {"title":"Маг, I Аркан","length":193032,"file":"tarot-01-mag.mp3","cover":"tarot-01-mag.svg","tone":"#241a3d","composer":"Luis Fader"},
     {"title":"Верховная жрица, II Аркан","length":294048,"file":"tarot-02-verhovnaya-zhritsa.mp3","cover":"tarot-02-verhovnaya-zhritsa.svg","tone":"#1b2748","composer":"Luis Fader"},
@@ -185,6 +178,16 @@ const nightPool = {
     {"title":"Солнце, XIX Аркан","length":175728,"file":"tarot-19-solntse.mp3","cover":"tarot-19-solntse.svg","tone":"#4a2f17","composer":"Luis Fader"},
     {"title":"Энергия феникса","length":174912,"file":"tarot-20-energiya-feniksa.mp3","cover":"tarot-20-energiya-feniksa.svg","tone":"#47201a","composer":"Luis Fader"},
     {"title":"Энергия мира","length":210552,"file":"tarot-21-energiya-mira.mp3","cover":"tarot-21-energiya-mira.svg","tone":"#173540","composer":"Luis Fader"},
-    {"title":"Энергия ребёнка","length":183360,"file":"tarot-22-energiya-rebyonka.mp3","cover":"tarot-22-energiya-rebyonka.svg","tone":"#2a2850","composer":"Luis Fader"}
+    {"title":"Энергия ребёнка","length":183360,"file":"tarot-22-energiya-rebyonka.mp3","cover":"tarot-22-energiya-rebyonka.svg","tone":"#2a2850","composer":"Luis Fader"},
+    {"title":"Мелодия той ночи","length":28392,"file":"ost-severnaya-2-melodiya-nebesnaya.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
+    {"title":"Плач с севера (для фортепиано)","length":175680,"file":"ost-severnaya-2-02-dlya-fortepiano.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
+    {"title":"Фатерпедия","length":38568,"file":"ost-severnaya-2-03-faterpediya.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
+    {"title":"Дорога единорогов","length":31224,"file":"ost-severnaya-2-04-doroga-edinorogov.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
+    {"title":"Невидимая волна","length":18432,"file":"ost-severnaya-2-05-nevidimaya-volna.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
+    {"title":"Колыбельная Софии","length":45696,"file":"ost-severnaya-2-06-kolybelnaya.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
+    {"title":"Хранительница мелодии","length":53832,"file":"ost-severnaya-2-07-hranitelnitsa.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
+    {"title":"Скрипка и щит","length":37608,"file":"ost-severnaya-2-08-skripka-i-shchit.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
+    {"title":"Света","length":49032,"file":"ost-severnaya-2-09-sveta.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"},
+    {"title":"Северное сияние","length":74952,"file":"ost-severnaya-2-10-severnoe-siyanie.mp3","cover":"album-severnaya-lyubov-2.jpg","tone":"#2e2933","composer":"Luis Fader"}
   ]
 };

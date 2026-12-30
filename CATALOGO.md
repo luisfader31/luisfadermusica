@@ -2,7 +2,7 @@
 
 **Compositor de las 155 obras · Luis Fader**
 
-La música de la rotación (133 obras) dura 6 horas, 51 minutos y 45 segundos. Con los catorce pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 6 horas, 53 minutos y 2 segundos. Cada composición suena una vez por vuelta. Los 22 arcanos del tarot suenan aparte, una vez por noche, entre las 20:00 y las 05:00 de Moscú. El orden cambia al terminar cada vuelta.
+La música de la rotación (123 obras) dura 6 horas, 42 minutos y 32 segundos. Con los trece pases del [spot en ruso](spot-radio-fader-instrumental.mp3) la vuelta completa dura 6 horas, 43 minutos y 44 segundos. Cada composición suena una vez por vuelta. Los 22 arcanos del tarot y diez piezas de «Плач с севера» suenan aparte, una vez por noche cada uno, entre las 20:00 y las 05:00 de Moscú. El orden cambia al terminar cada vuelta.
 
 [Escuchar en español](https://luisfader31.github.io/luisfadermusica/?lang=es) · [Слушать на русском](https://luisfader31.github.io/luisfadermusica/?lang=ru)
 
