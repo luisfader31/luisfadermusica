@@ -81,7 +81,7 @@ function createSchedule(library, nightly = [], nightPool = null) {
   };
 
   // Temas fijos (tracks.js → nightly): cada uno suena una vez por día, desde la fecha from,
-  // al terminar el tema que esté al aire a su hora atUtc. La rotación se detiene mientras
+  // al terminar el tema que esté al aire a su hora atUtc (con until, hasta esa fecha inclusive). La rotación se detiene mientras
   // tanto (reloj virtual = ahora − duración de los fijos ya emitidos) y después sigue donde
   // estaba. Los fijos con la misma hora se encadenan en el orden de nightly (y comparten from).
   // Temas de noche (nightPool): todos suenan una vez por noche, uno en cada horario atUtc,
@@ -97,7 +97,8 @@ function createSchedule(library, nightly = [], nightPool = null) {
   for (const track of nightly) {
     const at = clock(track.atUtc);
     let slot = slots.find(s => s.at === at);
-    if (!slot) slots.push(slot = {at, fromDay:dayOf(track.from), tracks:[], length:0});
+    if (!slot) slots.push(slot = {at, fromDay:dayOf(track.from),
+      untilDay:track.until ? dayOf(track.until) : Infinity, tracks:[], length:0});
     slot.tracks.push(track);
     slot.length += track.length;
   }
@@ -127,7 +128,7 @@ function createSchedule(library, nightly = [], nightPool = null) {
   // Duración total de los fijos cuya hora es anterior al instante w.
   function before(w) {
     let total = slots.reduce((sum, s) =>
-      sum + s.length * Math.max(0, Math.ceil((w - s.at) / DAY) - s.fromDay), 0);
+      sum + s.length * Math.max(0, Math.min(Math.ceil((w - s.at) / DAY), s.untilDay + 1) - s.fromDay), 0);
     const night = Math.floor((w - NOON) / DAY);
     if (nightPool && night >= firstNight) {
       total += (night - firstNight) * nightMs;
@@ -142,7 +143,7 @@ function createSchedule(library, nightly = [], nightPool = null) {
   function around(day) {
     const list = [];
     for (let k = day - 1; k <= day + 1; k++) {
-      for (const s of slots) if (k >= s.fromDay) list.push({slot:s, wall:k * DAY + s.at});
+      for (const s of slots) if (k >= s.fromDay && k <= s.untilDay) list.push({slot:s, wall:k * DAY + s.at});
       if (nightPool && k >= firstNight) nightOrder(k).forEach((track, i) =>
         list.push({slot:{tracks:[track], length:track.length}, wall:k * DAY + NOON + hours[i]}));
     }

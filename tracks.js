@@ -142,7 +142,25 @@ const nightly = [
   {"title":"Invierno tímido","length":290328,"file":"invierno-timido.mp3","cover":"invierno-timido.jpg","tone":"#2c3757","composer":"Luis Fader",
    "from":"2026-12-22","atUtc":"07:00"},
   {"title":"Invierno tímido","length":290328,"file":"invierno-timido.mp3","cover":"invierno-timido.jpg","tone":"#2c3757","composer":"Luis Fader",
-   "from":"2026-12-22","atUtc":"13:00"}
+   "from":"2026-12-22","atUtc":"13:00"},
+  // Luis, 31/12/2026: saludo de Año Nuevo de Rob cada 2 horas, de 04:45 a 18:45 de Moscú, hasta el 15/01/2027 inclusive.
+  // De noche no: los horarios de nightPool no dejan lugar (12 minutos entre fijos).
+  {"title":"С Новым годом!","length":54387,"file":"spot-novyj-god-2027-rob.mp3","cover":"logo.svg","tone":"#422b30","composer":"Radio Fader",
+   "from":"2027-01-01","until":"2027-01-15","atUtc":"01:45"},
+  {"title":"С Новым годом!","length":54387,"file":"spot-novyj-god-2027-rob.mp3","cover":"logo.svg","tone":"#422b30","composer":"Radio Fader",
+   "from":"2027-01-01","until":"2027-01-15","atUtc":"03:45"},
+  {"title":"С Новым годом!","length":54387,"file":"spot-novyj-god-2027-rob.mp3","cover":"logo.svg","tone":"#422b30","composer":"Radio Fader",
+   "from":"2027-01-01","until":"2027-01-15","atUtc":"05:45"},
+  {"title":"С Новым годом!","length":54387,"file":"spot-novyj-god-2027-rob.mp3","cover":"logo.svg","tone":"#422b30","composer":"Radio Fader",
+   "from":"2027-01-01","until":"2027-01-15","atUtc":"07:45"},
+  {"title":"С Новым годом!","length":54387,"file":"spot-novyj-god-2027-rob.mp3","cover":"logo.svg","tone":"#422b30","composer":"Radio Fader",
+   "from":"2027-01-01","until":"2027-01-15","atUtc":"09:45"},
+  {"title":"С Новым годом!","length":54387,"file":"spot-novyj-god-2027-rob.mp3","cover":"logo.svg","tone":"#422b30","composer":"Radio Fader",
+   "from":"2026-12-31","until":"2027-01-15","atUtc":"11:45"},
+  {"title":"С Новым годом!","length":54387,"file":"spot-novyj-god-2027-rob.mp3","cover":"logo.svg","tone":"#422b30","composer":"Radio Fader",
+   "from":"2026-12-31","until":"2027-01-15","atUtc":"13:45"},
+  {"title":"С Новым годом!","length":54387,"file":"spot-novyj-god-2027-rob.mp3","cover":"logo.svg","tone":"#422b30","composer":"Radio Fader",
+   "from":"2026-12-31","until":"2027-01-15","atUtc":"15:45"}
 ];
 
 // Luis, 24/12/2026: los arcanos del tarot suenan solo de noche (desde el 24/12), entre las 20:00
