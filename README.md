@@ -1,10 +1,10 @@
 # Radio Fader · Instrumental
 
-**Luis Fader es el autor de las 155 composiciones.** Cada MP3 musical incluye su nombre en la etiqueta de compositor.
+**Luis Fader es el autor de las 156 composiciones.** Cada MP3 musical incluye su nombre en la etiqueta de compositor.
 
 [Español](https://luisfader31.github.io/luisfadermusica/?lang=es) · [Русский](https://luisfader31.github.io/luisfadermusica/?lang=ru)
 
-El selector ES / RU cambia el idioma sin interrumpir el audio. El navegador recuerda la elección. La programación de las 155 grabaciones continúa las 24 horas. El reproductor muestra el tema al aire y tres próximos títulos en la hora local de cada oyente. Se puede escuchar, pausar, silenciar y regular el volumen.
+El selector ES / RU cambia el idioma sin interrumpir el audio. El navegador recuerda la elección. La programación de las 156 grabaciones continúa las 24 horas. El reproductor muestra el tema al aire y tres próximos títulos en la hora local de cada oyente. Se puede escuchar, pausar, silenciar y regular el volumen.
 
 [Consultar el catálogo de la radio](CATALOGO.md)
 
@@ -12,7 +12,7 @@ Las 108 entradas instrumentales del portal de bandas sonoras corresponden a 99 g
 
 ## Identificación de la emisora
 
-El [spot de Radio Fader Instrumental](spot-radio-fader-instrumental.mp3) se emite en ruso para todos los oyentes. Dura 5,486 segundos. Suena trece veces por vuelta, aproximadamente cada media hora, al terminar la obra más cercana al horario previsto. La última emisión del spot cierra la vuelta. El texto en pantalla acompaña el idioma elegido por el oyente.
+El [spot de Radio Fader Instrumental](spot-radio-fader-instrumental.mp3) se emite en ruso para todos los oyentes. Dura 5,486 segundos. Suena catorce veces por vuelta, aproximadamente cada media hora, al terminar la obra más cercana al horario previsto. La última emisión del spot cierra la vuelta. El texto en pantalla acompaña el idioma elegido por el oyente.
 
 ## Uso
 
@@ -37,7 +37,7 @@ Subí el contenido de esta carpeta a la raíz del repositorio. La web está list
 ## Funcionamiento
 
 - `tracks.js` contiene los títulos originales, el compositor, las rutas y las duraciones en milisegundos. La reproducción usa el audio nativo del navegador. Las imágenes provienen de los MP3 y de las portadas de los discos del catálogo. La de «Te amaré» y las de los temas del tarot (`tarot-*.svg`) se crearon para la emisora. Los temas del tarot (`tarot-*.mp3`) llevan el volumen (−15 LUFS) y los agudos corregidos.
-- `schedule.js` calcula la programación a partir del tiempo UTC. Una vuelta dura 6 horas, 43 minutos y 44 segundos, incluidas las identificaciones. Cada tema aparece una vez por vuelta y cambia el orden sin repetir el último al empezar la siguiente.
+- `schedule.js` calcula la programación a partir del tiempo UTC. Una vuelta dura 6 horas, 46 minutos y 41 segundos, incluidas las identificaciones. Cada tema aparece una vez por vuelta y cambia el orden sin repetir el último al empezar la siguiente.
 - Temas a hora fija (`nightly` en `tracks.js`), fuera de la rotación: «Misterio triste» cada noche a las 23:00 de Moscú (20:00 UTC), «Madrugada» seguida de «Placer de la alegría» cada madrugada a las 03:00 de Moscú (00:00 UTC), e «Invierno tímido» todos los días a las 10:00 y a las 16:00 de Moscú (07:00 y 13:00 UTC). Entran al terminar el tema que suena a esa hora; la rotación se detiene mientras tanto y después sigue donde estaba.
 - Temas de noche (`nightPool` en `tracks.js`): los 22 arcanos del tarot y diez piezas del disco «Плач с севера» (todas menos el tema principal) suenan solo entre las 20:00 y las 05:00 de Moscú, una vez por noche cada uno, repartidos en 32 horarios y con un orden distinto cada noche. Entran igual que los de hora fija.
 - Volumen: las obras están entre −16 y −13,5 LUFS, salvo las diez piezas nocturnas de «Плач с севера», que van a −19 LUFS y con las notas más fuertes suavizadas (30/12/2026). El 24/12/2026 se ajustaron 66 y el spot, casi todas sin recodificar (`mp3gain`, solo cambia la ganancia). Una obra nueva conviene dejarla cerca de −14,5 LUFS.
